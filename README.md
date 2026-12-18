@@ -1,4 +1,4 @@
-# FastAIQuotation · v5.6 Sender · 18 Dec 2026
+# FastAIQuotation · v5.7 App · 18 Dec 2026
 
 **Turn a client conversation into a polished quotation deck in minutes.**
 Paste slide notes from any AI (ChatGPT, Gemini, Claude) or type them yourself. FastAIQuotation builds the slides in one fixed, premium design, adds up the totals, marks problems in red right on the slides, and exports PDF or PowerPoint. It works offline, never gets stuck, and keeps everything private in your browser.
@@ -14,6 +14,14 @@ Optional: connect your own free Google Gemini key for smarter clean-up. Without 
 2. Double-click `index.html`. It opens in Chrome or Edge. That's it: fonts, textures and the PowerPoint maker are built in.
 3. The first time, a sample deck opens. Use **File › Samples** to see the second sample.
 
+## Install it as an app (one click)
+Open your GitHub link in Chrome or Edge. A black **Install app** button shows at the bottom right. Click it › **Install**. FastAIQuotation gets its own window and a desktop/Start-menu icon, and opens even without internet (after the first visit). The button hides itself once installed.
+
+## Saving your work
+- **Always:** everything auto-saves in this browser.
+- **Offline copies:** **Export PDF**, **Export PPT**, **Export JSON** (the deck file; open it again with File › Open file).
+- **Optional, permanent:** **Sign in with Google**. Each person's decks auto-save into **their own** Google Drive, folder **FastAIQuotation**: a Google Slides copy you can search and read anywhere, plus small tool files in "Tool files (ignore)". Reopen any deck from **File › My saved decks**. Log out at the bottom of the File menu.
+
 ## Make a deck (daily use)
 1. Click **Checklist** (top) and collect what's in "Before you start".
 2. Click **New deck** › **Copy prompt** › paste it into any AI › answer its 2–3 questions.
@@ -24,6 +32,17 @@ Optional: connect your own free Google Gemini key for smarter clean-up. Without 
 7. **Export PDF** (Chrome print window: Destination "Save as PDF", Margins "None", tick "Background graphics") or **Export PPT**.
 
 Red marks and spelling underlines show on screen only. They never appear in the PDF or PPT.
+
+## Switch on Google sign-in (owner, once, about 10 minutes)
+Sign-in stays hidden until this is done. It costs nothing and links nobody's data to you: each user saves into their own Drive.
+1. Make a free Gmail just for the tool (so your personal email isn't shown).
+2. With it, open **console.cloud.google.com** › project dropdown › **New project** `FastAIQuotation` › **Create**.
+3. **APIs & Services › Library** › **Google Drive API** › **Enable**.
+4. **APIs & Services › OAuth consent screen** (or Google Auth Platform) › **Get started**: app name `FastAIQuotation`, support and contact email = the tool Gmail, Audience **External** › **Create**.
+5. **Audience** › **Publish app** › **Confirm**.
+6. **Clients** (or Credentials) › **Create client** › **Web application** › Authorized JavaScript origins: `https://pankajkukreti.github.io` › **Create**. Copy the **Client ID**.
+7. On GitHub open **config.js** › ✏️ edit › paste the Client ID between the quotes › **Commit changes**. Within 1–2 minutes the **Sign in with Google** button appears.
+(Google renames these screens now and then; the labels may differ slightly.)
 
 ## First-time setup (once)
 - **File › Senders…**: your name, email, portfolio and terms link (used on the cover and the Thanks slide). Add more people like email signatures, then pick one from the **Sender** dropdown in New deck.
@@ -72,6 +91,8 @@ Give it this repo (or the zip) and say:
 | Path | What it is |
 |---|---|
 | `index.html` | The ready tool (one file, works offline) |
+| `config.js` | The only file you edit by hand: Google Client ID |
+| `manifest.json`, `sw.js`, `icons/` | Install button, app icon, offline copy |
 | `src/index.src.html` | The tool's editable code (without the big embedded files) |
 | `src/assets/` | Paper texture, dots, fonts, PowerPoint library |
 | `src/build.py` | Rebuilds `index.html` from `src/` |

@@ -1,5 +1,5 @@
 # PROJECT HANDOFF — FastAIQuotation
-**Current version:** v5.6 Sender · 18 Dec 2026
+**Current version:** v5.7 App · 18 Dec 2026
 **Read first:** RULES.md (rule zero: no code until the owner says "code").
 
 ## What it is
@@ -37,6 +37,11 @@ POST `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateCo
 
 ## Verified in v5.5
 20/20 import tests pass; samples and key cases photographed slide by slide; red marks hidden in print; rebuild is byte-identical. Not testable here: a real Gemini answer (needs the owner's key) — the fallback path is tested.
+
+## App and Google Drive (v5.7)
+- `manifest.json` + `icons/` = installable app; `sw.js` = network-first offline copy (cache "fastaiquotation"); install button uses `beforeinstallprompt`. All web-only (hidden on file:// and in the preview).
+- `config.js` sets `window.FQ_CONFIG.googleClientId`. Empty = no sign-in button.
+- Sign-in: Google Identity Services token client, scope `drive.file`. Folders "FastAIQuotation" › "Tool files (ignore)" created on first save (ids cached in `qm_gf_*`). Deck JSON auto-saves 5 s after a change; Google Slides copy (PPT upload converted by Drive) refreshes 60 s after the last change, replacing the previous copy. Deck→Drive file ids in `qm_gmap`. File › My saved decks lists the JSON files, newest first.
 
 ## Next steps (future)
 1. Private live link: Cloudflare Pages (connect the GitHub repo, no build command, output folder `/`) + Cloudflare Zero Trust › Access › Application on that domain, policy "Emails: your Gmail" (free up to 50 users). Add a small "New version ready · Reload" message (rule 8).

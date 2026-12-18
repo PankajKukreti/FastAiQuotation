@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=1280">
 <title>FastAIQuotation</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="config.js"></script>
 <meta name="claude:search" content="FastAIQuotation: a private desktop template editor for quotations, proposals and client decks in one fixed design, like a simplified Google Slides. Pick pre-filled slides, click to edit text and photos, add right-side blocks such as paragraphs, steps, price strips, tables, testimonials and images; content auto-aligns. White interface; imports from any AI and exports PDF and PowerPoint.">
 <style>
 @font-face{font-family:"DM Sans";src:url(__F_DMSans__) format("woff2");font-weight:100 1000;font-style:normal}
@@ -62,16 +67,21 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
       <hr>
       <button data-m="open">Open file…</button>
       <button data-m="save">Save file <span style="color:#9a9a9a">(Ctrl+S)</span></button>
+      <button data-m="copydeck">Copy deck (to move it)</button>
+      <button data-m="drive" id="mDrive" hidden>My saved decks (Google Drive)…</button>
       <hr>
       <h4>Recent decks</h4><div id="recentList"></div>
       <h4>Samples</h4><div id="sampleList"></div>
-      <div class="ver" id="verLine">FastAIQuotation v5.6 Sender · 18 Dec 2026</div>
+      <button data-m="logout" id="mLogout" hidden>Log out of Google</button>
+      <div class="ver" id="verLine">FastAIQuotation v5.7 App · 18 Dec 2026</div>
     </div></div>
   <button id="chkBtn" class="chkbtn" hidden title="Go to the next red mark"></button>
   <button class="ic" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
   <button class="ic" id="redoBtn" title="Redo (Ctrl+Y)">↷</button>
   <button id="clBtn" title="What to collect and what to check before sending">Checklist</button>
   <button id="importBtn" class="main">New deck</button>
+  <button id="gBtn" hidden title="Save your decks in your own Google Drive">Sign in with Google</button>
+  <button id="jsonBtn" title="Deck file you can open again later (File › Open file)">Export JSON</button>
   <button id="pptBtn">Export PPT</button>
   <button id="pdfBtn">Export PDF</button>
   <input type="file" id="fileIn" accept=".json,.txt" hidden>
@@ -200,6 +210,14 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
 #clList label:hover{background:#f6f6f6}
 #clList input{margin-top:2px;width:16px;height:16px;flex:none}
 #clList .q{color:var(--g4)}
+#instBtn{position:fixed;right:14px;bottom:14px;width:242px;min-height:40px;background:#0d0d0d;color:#fff;border-color:#0d0d0d;font-weight:700;z-index:40;animation:fadeIn .5s ease-in-out}
+#instBtn:hover{background:#333}
+#instBtn[hidden],#srcWarn[hidden]{display:none!important}
+.right.withinst{padding-bottom:70px}
+#srcWarn{position:fixed;left:0;right:0;top:0;z-index:999;background:#c62828;color:#fff;padding:12px 20px;font-size:14px;text-align:center}
+#drvList button{display:flex;justify-content:space-between;width:100%;text-align:left;margin:0 0 6px;gap:12px}
+#drvList button span:last-child{color:var(--g4);font-weight:400;flex:none}
+#gBtn.on{border-color:#1e8e3e;color:#1e8e3e}
 .chkbtn{color:#c62828;border-color:#e8a3a3;font-weight:700}
 .chkbtn:hover{background:#fdf1f1}
 #deck .ed.chk{outline:1.5px dashed #c62828;outline-offset:2px;transition:outline-color .5s ease-in-out}
@@ -232,6 +250,16 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
     <p class="muted" id="clCount"></p>
     <div id="clList"></div>
     <div class="r"><button id="clReset">Untick all</button><button id="clDone" class="main">Done</button></div>
+  </div>
+</div>
+<button id="instBtn" hidden title="Install FastAIQuotation as an app on this computer">Install app</button>
+<div id="srcWarn" hidden>This is the source file. Open <b>index.html</b> instead (fonts and export are missing here).</div>
+<div class="modal" id="drvModal" hidden>
+  <div class="card" style="width:min(560px,100%)">
+    <button class="xbtn" data-close="drvModal" aria-label="Close" title="Close (Esc)">×</button>
+    <h2>My saved decks</h2>
+    <p class="muted">From the FastAIQuotation folder in your Google Drive. Newest first.</p>
+    <div id="drvList"></div>
   </div>
 </div>
 <div class="modal" id="aiModal" hidden>
@@ -867,7 +895,7 @@ function check(d){if(!d||!Array.isArray(d.slides))throw new Error('no "slides" l
   d.contact=Array.isArray(d.contact)&&d.contact.length?d.contact:contactFrom(sender());d.name=String(d.name||"New deck");d.id=d.id||newId();return d;}
 function load(d,keepId){const n=check(d);if(!keepId)n.id=newId();data=n;cur=0;clearSel();hist=[];fut=[];lastJ=null;render();$("center").scrollTop=0;}
 function recent(){try{return JSON.parse(localStorage.getItem("qm_recent"))||[];}catch(e){return [];}}
-function save(){const j=JSON.stringify(data);
+function save(){try{gQueue();}catch(e){}const j=JSON.stringify(data);
   if(lastJ!==null&&j!==lastJ){hist.push(lastJ);if(hist.length>60)hist.shift();fut=[];}lastJ=j;updUndo();
   let r=recent().filter(x=>x.id!==data.id);r.unshift({id:data.id,name:data.name||"Quote",t:Date.now()});
   const drop=r.slice(10);r=r.slice(0,10);
@@ -893,7 +921,7 @@ addEventListener("beforeunload",e=>{flush();if(!saveOk){e.preventDefault();e.ret
 const fname=()=>(data.name||"Quote").replace(/[\\/:*?"<>|#&']+/g,"").replace(/\s+/g," ").trim()||"Quote";
 function download(blob,name){try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Downloaded "+name);}
   catch(e){toast("Downloads are blocked here. Open your downloaded FastAIQuotation file.");}}
-function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.6 Sender · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
+function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.7 App · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
   $("recentList").innerHTML=r.length?r.map(x=>`<button data-rec="${esc(x.id)}">${esc(x.name)} <span style="color:#9a9a9a">· ${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></button>`).join(""):`<p class="muted" style="padding:0 10px">Your last 10 decks appear here.</p>`;
   $("sampleList").innerHTML=Object.keys(SAMPLES).map(k=>`<button data-sam="${esc(k)}">${esc(k)}</button>`).join("");}
 $("fileBtn").onclick=e=>{e.stopPropagation();const m=$("fileMenu");m.hidden=!m.hidden;if(!m.hidden)drawFileMenu();};
@@ -908,7 +936,14 @@ $("fileMenu").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
   if(m==="ai")openAI();
   if(m==="numbers"){data.numbers=data.numbers===false;render();toast("Slide numbers "+(data.numbers?"on":"off"));}
   if(m==="open")$("fileIn").click();
-  if(m==="save")saveFile();};
+  if(m==="save")saveFile();
+  if(m==="copydeck")copyDeck();
+  if(m==="drive")openDrive();
+  if(m==="logout")gLogout();};
+async function copyDeck(){const d=clone(data);d.qmCopy=1;const t=JSON.stringify(d);let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
+  if(!ok){try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e){}}
+  toast(ok?"Deck copied. In your web tool: New deck › paste in box 2 › Import. Then export the PDF there.":"Couldn't copy here. Use File › Save file in your web tool instead.");}
 const saveFile=()=>{download(new Blob([JSON.stringify(data)],{type:"application/json"}),fname()+".json");try{localStorage.setItem("qm_backup",String(Date.now()));}catch(e){}};
 function backupNote(){let t=0;try{t=+localStorage.getItem("qm_backup")||0;}catch(e){}const days=t?Math.floor((Date.now()-t)/864e5):null;return{t,days,due:!t||days>=7};}
 $("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{load(JSON.parse(await f.text()));toast("Opened "+f.name);}catch(err){toast("Could not open this file: "+err.message);}};
@@ -1228,14 +1263,14 @@ async function doImport(){if(importing)return;const msg=$("imMsg");msg.className
   let raw=$("imAnswer").value;if(!raw.trim()){msg.textContent="Paste something first.";$("imAnswer").focus();return;}
   importing=true;busyOn(true,"Reading your notes…");let note="";
   try{await sleep(600);
-    if(raw.length>50000){raw=raw.slice(0,50000);note=" Only the first 50,000 characters were used.";}
-    let text=raw;const useG=gKey()&&$("gmUse")?.checked&&navigator.onLine!==false;
+    const isCopy=/"qmCopy"\s*:\s*1/.test(raw);if(!isCopy&&raw.length>50000){raw=raw.slice(0,50000);note=" Only the first 50,000 characters were used.";}
+    let text=raw;const useG=!isCopy&&gKey()&&$("gmUse")?.checked&&navigator.onLine!==false;
     if(useG){$("imStatus").textContent="Cleaning with Gemini…";const g=await gemClean(raw);
       if(g.ok)text=g.text;else{$("imStatus").textContent="Gemini: "+g.why+". Using the built-in cleaner…";note+=" Gemini was skipped ("+g.why+").";await sleep(900);}}
     $("imStatus").textContent="Building slides…";await sleep(500);
     let d;try{d=parseAnswer(text);}catch(e){d=textSlides(text);}
     if(text!==raw&&(!d.slides||!d.slides.length)){d=parseAnswer(raw);}
-    delete d._json;markDeck(d);if(!d.contact)d.contact=contactFrom(sender());
+    delete d._json;if(d.qmCopy){delete d.qmCopy;d.id=newId();}else markDeck(d);if(!d.contact)d.contact=contactFrom(sender());
     if(!d.name){const cv=(d.slides||[]).find(x=>x.type==="cover");const nm=cv?[plain(cv.title||""),plain(cv.pf_label||"")].filter(Boolean).join(" - "):"";d.name=nm.slice(0,80)||"New deck "+curMonth();}
     try{load(d);}catch(e){const t=textSlides(raw);markDeck(t);t.contact=contactFrom(sender());load(t);note+=" The notes were placed as plain text.";}
     $("imAnswer").value="";try{localStorage.removeItem("qm_paste");}catch(e){}
@@ -1265,6 +1300,58 @@ function nextCheck(){const L=data.slides.map((s,i)=>(s._chk||[]).length?i:-1).fi
   const i=L.find(x=>x>ckAt)??L[0];ckAt=i;setCur(i,true);const w=document.querySelector(`.wrap[data-w="${i}"]`);const c=(data.slides[i]._chk||[]).find(x=>x.k);
   const el=c&&w&&w.querySelector(`.ed[data-o="${c.o}"][data-k="${CSS.escape(c.k)}"]`);if(el)setTimeout(()=>{el.focus({preventScroll:true});select(el);},500);}
 $("chkBtn").onclick=nextCheck;
+/* =====================================================================
+   12c. APP (v5.7): install button, offline copy, JSON export, Google Drive (optional)
+   ===================================================================== */
+if(document.documentElement.innerHTML.includes("__F_"+"DMSans__"))$("srcWarn").hidden=false;
+$("jsonBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}saveFile();toast("Deck file saved. Open it later with File › Open file.");};
+const onWeb=/^https?:$/.test(location.protocol)&&!inPreview;
+let instEvt=null;
+if(onWeb&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(!onWeb)return;instEvt=e;$("instBtn").hidden=false;document.querySelector(".right")?.classList.add("withinst");});
+window.addEventListener("appinstalled",()=>{instEvt=null;$("instBtn").hidden=true;document.querySelector(".right")?.classList.remove("withinst");toast("Installed. Open FastAIQuotation from your desktop or Start menu.");});
+$("instBtn").onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice;}catch(e){}instEvt=null;$("instBtn").hidden=true;document.querySelector(".right")?.classList.remove("withinst");};
+/* ---- Google Drive (each user's own Drive). Switched on only when GOOGLE_CLIENT_ID is filled in. ---- */
+const GOOGLE_CLIENT_ID=String((window.FQ_CONFIG&&window.FQ_CONFIG.googleClientId)||"").trim();   /* set in config.js */
+const G_SCOPE="https://www.googleapis.com/auth/drive.file",G_API="https://www.googleapis.com/drive/v3/files",G_UP="https://www.googleapis.com/upload/drive/v3/files";
+let gTok=null,gTokExp=0,gClient=null,gSyncT=null,gSlidesT=null,gBusy=false;
+const gMap=()=>{try{return JSON.parse(localStorage.getItem("qm_gmap")||"{}");}catch(e){return {};}};
+const gMapSet=m=>{try{localStorage.setItem("qm_gmap",JSON.stringify(m));}catch(e){}};
+function gShow(){const on=!!gTok;$("gBtn").textContent=on?"Saving to Drive ✓":"Sign in with Google";$("gBtn").classList.toggle("on",on);$("mDrive").hidden=!on;$("mLogout").hidden=!on;}
+if(GOOGLE_CLIENT_ID&&onWeb){$("gBtn").hidden=false;const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+  sc.onload=()=>{try{gClient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:G_SCOPE,callback:r=>{if(r&&r.access_token){gTok=r.access_token;gTokExp=Date.now()+((r.expires_in||3600)-60)*1000;try{localStorage.setItem("qm_gwas","1");}catch(e){}gShow();toast("Signed in. Your decks now save to your Google Drive.");gSync(true);}}});}catch(e){}};
+  document.head.appendChild(sc);}
+$("gBtn").onclick=()=>{if(!gClient){toast("Google sign-in needs internet. Your work is still saved in this browser.");return;}if(gTok){openDrive();return;}gClient.requestAccessToken({prompt:""});};
+function gLogout(){try{if(gTok)google.accounts.oauth2.revoke(gTok,()=>{});}catch(e){}gTok=null;try{localStorage.removeItem("qm_gwas");}catch(e){}gShow();toast("Logged out. Your decks stay in your Drive and in this browser.");}
+async function gFetch(url,opt={}){if(!gTok||Date.now()>gTokExp){gTok=null;gShow();throw new Error("signed out");}
+  const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+gTok}});if(r.status===401){gTok=null;gShow();throw new Error("signed out");}if(!r.ok)throw new Error("Drive "+r.status);return r;}
+async function gFolder(name,parent){const key="qm_gf_"+(parent||"root")+"_"+name;let id=null;try{id=localStorage.getItem(key);}catch(e){}
+  if(id){try{const r=await gFetch(`${G_API}/${id}?fields=id,trashed`);const j=await r.json();if(!j.trashed)return id;}catch(e){if(e.message==="signed out")throw e;}}
+  const q=encodeURIComponent(`name='${name.replace(/'/g,"\\'")}' and mimeType='application/vnd.google-apps.folder' and trashed=false`+(parent?` and '${parent}' in parents`:""));
+  const l=await (await gFetch(`${G_API}?q=${q}&fields=files(id)`)).json();
+  id=l.files&&l.files[0]?l.files[0].id:(await (await gFetch(G_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,mimeType:"application/vnd.google-apps.folder",...(parent?{parents:[parent]}:{})})})).json()).id;
+  try{localStorage.setItem(key,id);}catch(e){}return id;}
+async function gUpload(meta,blob,mime,fileId){const b="qm"+Date.now(),body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n`,blob,`\r\n--${b}--`]);
+  const url=fileId?`${G_UP}/${fileId}?uploadType=multipart&fields=id`:`${G_UP}?uploadType=multipart&fields=id`;
+  return (await (await gFetch(url,{method:fileId?"PATCH":"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body})).json()).id;}
+async function gSync(withSlides){if(!gTok||gBusy||!data)return;gBusy=true;try{
+    const top=await gFolder("FastAIQuotation"),tool=await gFolder("Tool files (ignore)",top);const m=gMap();const e=m[data.id]||{};
+    e.json=await gUpload(e.json?{name:fname()+".json"}:{name:fname()+".json",parents:[tool]},new Blob([JSON.stringify(data)],{type:"application/json"}),"application/json",e.json);
+    if(withSlides){const nm=plain(data.name||"Deck")+" · "+curMonth();const old=e.slides;
+      e.slides=await gUpload({name:nm,parents:[top],mimeType:"application/vnd.google-apps.presentation"},await makePptBlob(),"application/vnd.openxmlformats-officedocument.presentationml.presentation");
+      if(old)try{await gFetch(`${G_API}/${old}`,{method:"DELETE"});}catch(x){}}
+    m[data.id]=e;gMapSet(m);$("saveState").textContent="Saved to Drive";}
+  catch(e){if(e.message!=="signed out")$("saveState").textContent="Saved here · Drive will retry";}
+  finally{gBusy=false;}}
+function gQueue(){if(!gTok)return;clearTimeout(gSyncT);gSyncT=setTimeout(()=>gSync(false),5000);clearTimeout(gSlidesT);gSlidesT=setTimeout(()=>gSync(true),60000);}
+async function openDrive(){if(!gTok){toast("Sign in with Google first.");return;}$("drvList").innerHTML='<p class="muted">Loading…</p>';$("drvModal").hidden=false;
+  try{const top=await gFolder("FastAIQuotation"),tool=await gFolder("Tool files (ignore)",top);
+    const q=encodeURIComponent(`'${tool}' in parents and trashed=false`);const l=await (await gFetch(`${G_API}?q=${q}&orderBy=modifiedTime desc&pageSize=100&fields=files(id,name,modifiedTime)`)).json();
+    const F=l.files||[];if(!F.length){$("drvList").innerHTML='<p class="muted">No decks saved yet. Edit a deck and it saves here by itself.</p>';return;}
+    $("drvList").innerHTML=F.map(f=>`<button data-f="${esc(f.id)}"><span>${esc(f.name.replace(/\.json$/,""))}</span><span>${new Date(f.modifiedTime).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></button>`).join("");}
+  catch(e){$("drvList").innerHTML='<p class="msg">Couldn\'t reach Google Drive. Check the internet and try again.</p>';}}
+$("drvList").onclick=async e=>{const b=e.target.closest("[data-f]");if(!b)return;try{const d=await (await gFetch(`${G_API}/${b.dataset.f}?alt=media`)).json();
+  const m=gMap();if(d.id){m[d.id]=m[d.id]||{};m[d.id].json=b.dataset.f;gMapSet(m);}load(check(d));$("drvModal").hidden=true;toast("Opened from Google Drive.");}catch(x){toast("Couldn't open this deck from Drive.");}};
 /* Checklist: what to collect + what to check, saved with each deck (data.cl) */
 const CL=[["Before you start: collect from the client",["Client or company name","Deadline or event date","What they want: items, quantities, options","Budget, advance and payment terms <span class=q>(quotes)</span>","What is not included <span class=q>(quotes)</span>","Logo, photos or references needed"]],
  ["Before you send: read every slide as the client",["No red marks left on the slides","Each slide is clear in 10 seconds","Sentence case, spelling and grammar checked","No word or fact repeated across slides","Same name for each service on every slide","Prices filled and the total adds up <span class=q>(quotes)</span>","One yellow highlight per slide, at the bottom","Nothing overflowing (no \"Too much content\" warning)","Name, date and contact lines are correct"]]];
@@ -1288,7 +1375,7 @@ $("gDel").onclick=()=>{try{localStorage.removeItem("qm_gkey");}catch(e){}$("gKey
    ===================================================================== */
 let busy=false;
 const inPreview=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
-const previewMsg="Export works in your downloaded FastAIQuotation.html (open it in Chrome). This preview blocks printing and downloads.";
+const previewMsg="This preview blocks PDF and downloads. Use File › Copy deck, then in your web tool: New deck › paste › Import › Export PDF.";
 $("pdfBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}if(busy)return;clearSel();document.activeElement?.blur();
   document.title=fname();try{window.print();}catch(e){toast("Printing is blocked here. Open your downloaded FastAIQuotation file.");}};
 function loadPpt(){return new Promise((ok,no)=>{if(window.PptxGenJS)return ok();/* built in below; CDN only as a fallback */const s=document.createElement("script");
@@ -1302,9 +1389,12 @@ const fam=cs=>cs.fontFamily.split(",")[0].replace(/["']/g,"").trim();
 $("pptBtn").onclick=async()=>{
   if(inPreview){toast(previewMsg);return;}
   if(busy)return;busy=true;$("pptBtn").disabled=true;$("pptBtn").textContent="Making PPT…";
-  try{
+  try{download(await makePptBlob(),fname()+".pptx");}catch(e){toast("Could not make the PPT: "+e.message);}
+  finally{busy=false;$("pptBtn").disabled=false;$("pptBtn").textContent="Export PPT";}
+};
+async function makePptBlob(){{
     await loadPpt();await document.fonts.ready;
-    const P=new PptxGenJS();P.layout="LAYOUT_16x9";P.title=data.name||"Quote";
+    const P=new PptxGenJS();P.layout="LAYOUT_16x9";P.title=data.name||"FastAIQuotation";
     const host=document.createElement("div");host.style.cssText="position:fixed;left:-30000px;top:0";document.body.appendChild(host);
     for(const [si,s] of data.slides.entries()){
       host.innerHTML=slideHTML(s,si,false);const root=host.firstElementChild;fitSlide(root);const R0=root.getBoundingClientRect();
@@ -1336,19 +1426,17 @@ $("pptBtn").onclick=async()=>{
           charSpacing:parseFloat(cs.letterSpacing)||0,lineSpacing:parseFloat(cs.lineHeight)||undefined,fit:"none"});});
     }
     host.remove();
-    download(await P.write({outputType:"blob"}),fname()+".pptx");
-  }catch(e){toast("Could not make the PPT: "+e.message);}
-  finally{busy=false;$("pptBtn").disabled=false;$("pptBtn").textContent="Export PPT";}
-};
+    return await P.write({outputType:"blob"});
+  }}
 
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{if(importing&&b.dataset.close==="imModal")return;$(b.dataset.close).hidden=true;}));
 /* =====================================================================
    14. SHORTCUTS + START
    ===================================================================== */
 document.addEventListener("keydown",e=>{const typing=e.target.closest&&e.target.closest(".ed,input,textarea,select");const mod=e.ctrlKey||e.metaKey;
-  if(e.key==="Escape"){if(importing)return;["imModal","findModal","sendModal","aiModal","clModal"].forEach(id=>$(id).hidden=true);$("gallery").hidden=true;$("fileMenu").hidden=true;return;}
+  if(e.key==="Escape"){if(importing)return;["imModal","findModal","sendModal","aiModal","clModal","drvModal"].forEach(id=>$(id).hidden=true);$("gallery").hidden=true;$("fileMenu").hidden=true;return;}
   if(!$("imModal").hidden&&mod&&e.key==="Enter"){e.preventDefault();doImport();return;}
-  if(!$("imModal").hidden||!$("askModal").hidden||!$("findModal").hidden||!$("sendModal").hidden||!$("aiModal").hidden||!$("clModal").hidden)return;
+  if(!$("imModal").hidden||!$("askModal").hidden||!$("findModal").hidden||!$("sendModal").hidden||!$("aiModal").hidden||!$("clModal").hidden||!$("drvModal").hidden)return;
   if(mod&&e.key.toLowerCase()==="s"){e.preventDefault();saveFile();}
   else if(mod&&e.key.toLowerCase()==="d"){e.preventDefault();dupSlide();}
   else if(mod&&!typing&&e.key.toLowerCase()==="z"&&!e.shiftKey){e.preventDefault();undo();}

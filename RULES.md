@@ -1,5 +1,5 @@
 # RULES — FastAIQuotation (read this first, every time)
-Version: v5.6 Sender · 18 Dec 2026
+Version: v5.7 App · 18 Dec 2026
 
 > **Rule zero: never write code, change files or build anything until the owner says "code".**
 > "Give me the code / the package" is NOT "code". Repeat the request back and wait.
@@ -104,6 +104,13 @@ Full values: DESIGN.md.
 64. **Cover date** is today's date in short form, e.g. "18 Dec 2026".
 65. **Senders work like email signatures:** name, email, portfolio and terms link are set once in File › Senders. The New deck window has a Sender dropdown (remembers the last choice); on Import it fills the cover name and the Thanks slide automatically.
 66. **A new deck is named from its cover** (client - line), never a generic "Quote".
+
+67. **Install app** button: black, bottom right, shown only when installing is possible (Chrome/Edge on the web link, not yet installed). Hidden in the downloaded file and the preview.
+68. **App icon:** two white quote marks on a black Apple-style squircle. Nothing else.
+69. The installed app works **offline** after the first visit; online it always loads the newest version. It never reloads by itself.
+70. **Three offline exports:** PDF, PPT, JSON (deck file).
+71. **Google sign-in is optional and per user:** each user saves into **their own** Google Drive (folder FastAIQuotation: Google Slides copy + "Tool files (ignore)"). Permission asked: only files the tool creates (drive.file). No owner credits, billing or accounts involved. Logout at the bottom of the File menu. Hidden until `config.js` has a Client ID.
+72. **Never upload `src/index.src.html` as the main `index.html`.** The main index.html is ≈2.6 MB; the source is ≈125 KB. The source shows a red warning if opened.
 
 ## Part H — Lessons from earlier versions (don't repeat these mistakes)
 - AI answers rarely follow a format exactly: never rely on one format; always have a fallback.
