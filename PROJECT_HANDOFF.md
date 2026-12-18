@@ -1,5 +1,5 @@
 # PROJECT HANDOFF — FastAIQuotation
-**Current version:** v5.8.1 Fix · 18 Dec 2026
+**Current version:** v5.9 Done · 18 Dec 2026
 **Read first:** RULES.md (rule zero: no code until the owner says "code").
 
 ## What it is
@@ -7,7 +7,7 @@ A private, offline, single-file web tool (`index.html`) that turns slide notes (
 
 ## How the files fit
 - `src/index.src.html` — all HTML, CSS and JavaScript (about 1,200 lines). Placeholders `__GRAIN__`, `__DOTS__`, `__F_DMSans__`, `__F_DMSansI__`, `__F_DMSD__`, `__F_DMST__`, `__F_Inter__`, `__F_InterI__`, `__PPTXLIB__` are filled at build time.
-- `src/assets/` — grain.png (1920×1080 paper texture), dots.png, six woff2 font subsets (DM Sans, DM Serif Display, DM Serif Text, Inter), pptxgen.bundle.js (pptxgenjs 3.12.0).
+- `src/assets/` — jspdf.umd.min.js (jsPDF 2.5.2, direct PDF), grain.png (1920×1080 paper texture), dots.png, six woff2 font subsets (DM Sans, DM Serif Display, DM Serif Text, Inter), pptxgen.bundle.js (pptxgenjs 3.12.0).
 - `src/build.py` — makes `index.html` (≈2.6 MB). Rebuilding unchanged source gives an identical file.
 - `tests/run_tests.py` — needs `pip install playwright` and `playwright install chromium`. Imports every file in `tests/answers/` and fails on: stuck import, page error, dialog, injected code, zero slides, or any lost line.
 
@@ -42,6 +42,9 @@ POST `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateCo
 - `manifest.json` + `icons/` = installable app; `sw.js` = network-first offline copy (cache "fastaiquotation"); install button uses `beforeinstallprompt`. All web-only (hidden on file:// and in the preview).
 - `config.js` sets `window.FQ_CONFIG.googleClientId`. Empty = no sign-in button.
 - Sign-in: Google Identity Services token client, scope `drive.file`. Folders "FastAIQuotation" › "Tool files (ignore)" created on first save (ids cached in `qm_gf_*`). Deck JSON auto-saves 5 s after a change; Google Slides copy (PPT upload converted by Drive) refreshes 60 s after the last change, replacing the previous copy. Deck→Drive file ids in `qm_gmap`. File › My saved decks lists the JSON files, newest first.
+
+## Exports (v5.9)
+`slideImages()` draws each slide into a picture (SVG foreignObject → canvas, 2.5×, JPEG 0.9) using the page's own CSS and fonts. PDF = jsPDF pages from those pictures; "PowerPoint, exact look" = pptxgenjs slides from the same pictures; "PowerPoint, editable" = the original text-based export (makePptBlob).
 
 ## Next steps (future)
 1. Private live link: Cloudflare Pages (connect the GitHub repo, no build command, output folder `/`) + Cloudflare Zero Trust › Access › Application on that domain, policy "Emails: your Gmail" (free up to 50 users). Add a small "New version ready · Reload" message (rule 8).

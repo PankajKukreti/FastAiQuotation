@@ -20,11 +20,13 @@
 @font-face{font-family:"Inter";src:url(__F_InterI__) format("woff2");font-weight:100 900;font-style:italic}
 </style>
 <style>
-:root{color-scheme:light;--ink:#141414;--g1:#f4f4f4;--g2:#e4e4e4;--g3:#9a9a9a;--g4:#5c5c5c;--hdr:88px}
+:root{color-scheme:light;--ink:#141414;--g1:#f4f4f4;--g2:#e4e4e4;--g3:#9a9a9a;--g4:#5c5c5c;--hdr:88px;--lw:200px;--rw:270px;--tw:156px;--tz:.2111}
+@media(max-width:1240px){:root{--lw:166px;--rw:236px;--tw:122px;--tz:.1639}}
+@media(max-width:1060px){:root{--lw:142px;--rw:214px;--tw:98px;--tz:.1306}.mbar{padding-left:0!important}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--g1);color:var(--ink);font:13px/1.45 "DM Sans",Arial,sans-serif;overflow:hidden;min-width:1180px}
+body{margin:0;background:var(--g1);color:var(--ink);font:13px/1.45 "DM Sans",Arial,sans-serif;overflow:hidden;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button,select,input,textarea{font:inherit;color:var(--ink);background:#fff}
 input,select,textarea{border:1px solid #cfcfcf;border-radius:6px}
@@ -48,7 +50,8 @@ header .row1 button{flex:none;white-space:nowrap}
 .logo{width:30px;height:30px;flex:none}
 .mbar{display:flex;align-items:center;gap:2px;padding-left:34px;min-width:0}
 .mb{border:0;background:none;min-height:28px;padding:0 9px;font-size:13px;border-radius:6px}
-.mb:hover,.mb.on{background:var(--g1)}
+.mb:hover,.mb.open{background:var(--g1);color:var(--ink)}
+.ddr{left:auto!important;right:0}
 .msep{width:1px;height:18px;background:var(--g2);margin:0 6px}
 .dd .k{float:right;color:#9a9a9a;font-size:11px;margin-left:16px}
 #fileName{font:15px "DM Serif Text",Georgia,serif;border-color:transparent;padding:5px 8px;width:300px;min-width:90px;flex:0 1 300px}
@@ -71,13 +74,19 @@ header .row1 button{flex:none;white-space:nowrap}
   <button id="clBtn" title="What to collect and what to check before sending">Checklist</button>
   <button id="gBtn" hidden title="Save your decks in your own Google Drive">Sign in with Google</button>
   <button id="importBtn" class="main">New deck</button>
+  <div class="menuwrap"><button id="dlTop" data-dd="dlMenu2">Download ▾</button>
+    <div class="dd ddr" id="dlMenu2" hidden>
+      <button data-m="pdf">PDF (.pdf)</button>
+      <button data-m="pptimg">PowerPoint, exact look (.pptx)</button>
+      <button data-m="ppt">PowerPoint, editable (.pptx)</button>
+      <button data-m="json">Deck file (.json)</button>
+    </div></div>
  </div>
  <nav class="mbar" aria-label="Menu">
   <div class="menuwrap"><button class="mb" data-dd="fileMenu">File</button>
     <div class="dd" id="fileMenu" hidden>
       <button data-m="new">New deck…</button>
       <button data-m="open">Open deck file…</button>
-      <button data-m="paste">Paste deck <span class="k">Ctrl+V</span></button>
       <button data-m="drive" id="mDrive" hidden>My saved decks (Google Drive)…</button>
       <h4>Open recent</h4><div id="recentList"></div>
       <h4>Samples</h4><div id="sampleList"></div>
@@ -87,7 +96,7 @@ header .row1 button{flex:none;white-space:nowrap}
       <button data-m="ai">Smart clean-up (Gemini)…</button>
       <hr>
       <button data-m="logout" id="mLogout" hidden>Log out of Google</button>
-      <div class="ver" id="verLine">FastAIQuotation v5.8.1 Fix · 18 Dec 2026</div>
+      <div class="ver" id="verLine">FastAIQuotation v5.9 Done · 18 Dec 2026</div>
     </div></div>
   <div class="menuwrap"><button class="mb" data-dd="editMenu">Edit</button>
     <div class="dd" id="editMenu" hidden>
@@ -116,14 +125,16 @@ header .row1 button{flex:none;white-space:nowrap}
     </div></div>
   <div class="menuwrap"><button class="mb" data-dd="dlMenu">Download</button>
     <div class="dd" id="dlMenu" hidden>
-      <button data-m="pdf">PDF document (.pdf)</button>
-      <button data-m="ppt">PowerPoint (.pptx)</button>
+      <button data-m="pdf">PDF (.pdf)</button>
+      <button data-m="pptimg">PowerPoint, exact look (.pptx)</button>
+      <button data-m="ppt">PowerPoint, editable (.pptx)</button>
       <button data-m="json">Deck file (.json) <span class="k">Ctrl+S</span></button>
     </div></div>
   <div class="menuwrap"><button class="mb" data-dd="helpMenu">Help</button>
     <div class="dd" id="helpMenu" hidden>
       <button data-m="cl">Checklist</button>
       <button data-m="how">How to use</button>
+      <button data-m="fonts">Fonts for PowerPoint</button>
     </div></div>
   <span class="msep"></span>
   <button class="ic" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
@@ -134,7 +145,7 @@ header .row1 button{flex:none;white-space:nowrap}
 
 <!-- ================= 3 COLUMNS ================= -->
 <style>
-.app{display:grid;grid-template-columns:200px minmax(0,1fr) 270px;height:calc(100vh - var(--hdr))}
+.app{display:grid;grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);height:calc(100vh - var(--hdr))}
 .side{background:#fff;overflow-y:auto}
 .left{border-right:1px solid var(--g2);padding:10px}
 .right{border-left:1px solid var(--g2);padding:14px}
@@ -153,9 +164,9 @@ header .row1 button{flex:none;white-space:nowrap}
 .gallery .slide{zoom:.2125;pointer-events:none;box-shadow:none}
 .th{display:grid;grid-template-columns:16px 1fr;gap:6px;margin-bottom:10px;cursor:pointer;align-items:start}
 .th span{font-size:11px;color:var(--g4);padding-top:2px}
-.th .frame{border:2px solid transparent;border-radius:4px;overflow:hidden;width:156px;height:88px;box-shadow:0 0 0 1px var(--g2);transition:border-color .5s ease-in-out}
+.th .frame{border:2px solid transparent;border-radius:4px;overflow:hidden;width:var(--tw);height:calc(var(--tw) * .5625);box-shadow:0 0 0 1px var(--g2);transition:border-color .5s ease-in-out}
 .th.cur .frame{border-color:var(--ink)}
-.th .slide{zoom:.2125;box-shadow:none;pointer-events:none}
+.th .slide{zoom:var(--tz);box-shadow:none;pointer-events:none}
 .deck{display:flex;flex-direction:column;align-items:center;gap:36px}
 .wrap{position:relative}
 .wrap .tag{position:absolute;left:0;top:-22px;font-size:11px;color:var(--g3)}
@@ -237,7 +248,7 @@ header .row1 button{flex:none;white-space:nowrap}
 .imrow{justify-content:space-between!important}
 .imleft{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .snd{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--g4)}
-#imSender{height:32px;padding:0 6px;max-width:200px}
+#imSender{height:32px;padding:0 6px;min-width:150px;max-width:220px}
 #gmBox{font-size:12px;color:var(--g4)}#gmBox label{display:flex;gap:6px;align-items:center;cursor:pointer}#gmBox a{color:var(--ink)}
 #imBusy{position:absolute;inset:0;background:rgba(255,255,255,.96);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:fadeIn .5s ease-in-out}
 #imBusy[hidden]{display:none!important}
@@ -254,9 +265,9 @@ header .row1 button{flex:none;white-space:nowrap}
 #clList label:hover{background:#f6f6f6}
 #clList input{margin-top:2px;width:16px;height:16px;flex:none}
 #clList .q{color:var(--g4)}
-#deckBox{position:fixed;right:0;bottom:0;width:270px;background:#fff;border-top:1px solid var(--g2);border-left:1px solid var(--g2);padding:12px 14px 14px;z-index:30;display:flex;flex-direction:column;gap:8px}
+#deckBox{position:fixed;right:0;bottom:0;width:var(--rw);box-sizing:border-box;background:#fff;border-top:1px solid var(--g2);border-left:1px solid var(--g2);padding:12px 14px 14px;z-index:30;display:flex;flex-direction:column;gap:8px}
 #deckBox h3{margin:0}
-#deckBox .r{margin:0;display:flex;gap:8px}#deckBox .r button{flex:1}
+#deckBox .r{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}#deckBox .r button{padding:0 6px;white-space:nowrap}
 #instBtn{width:100%}
 .right{padding-bottom:150px!important}
 .how{padding-left:20px;line-height:1.7;font-size:14px}
@@ -299,8 +310,12 @@ header .row1 button{flex:none;white-space:nowrap}
     <div class="r"><button id="clReset">Untick all</button><button id="clDone" class="main">Done</button></div>
   </div>
 </div>
-<div id="deckBox"><h3>This deck</h3><div class="r"><button id="copyDeckBtn" title="Copy the whole deck to move it">Copy deck</button><button id="pasteDeckBtn" title="Open a copied deck (Ctrl+V)">Paste deck</button></div>
+<div id="deckBox"><h3>This deck</h3><div class="r"><button id="copyDeckBtn" title="Copy the whole deck to move it">Copy deck</button><button id="pasteDeckBtn" title="Open a copied deck (Ctrl+V)">Paste deck</button><button id="saveFileBtn" title="Download a deck file you can open later (Ctrl+S)">Save file</button></div>
 <button id="instBtn" hidden title="Install FastAIQuotation as an app on this computer">Install app</button></div>
+<div class="modal" id="fontModal" hidden><div class="card" style="width:min(520px,100%)"><button class="xbtn" data-close="fontModal" aria-label="Close" title="Close (Esc)">×</button><h2>Fonts for PowerPoint</h2>
+<p>PowerPoint can't carry fonts inside a file. For <b>PowerPoint, editable</b> to look right, install these free fonts once on each computer that opens it:</p>
+<ol class="how"><li><a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">DM Sans</a></li><li><a href="https://fonts.google.com/specimen/DM+Serif+Display" target="_blank" rel="noopener">DM Serif Display</a></li><li><a href="https://fonts.google.com/specimen/DM+Serif+Text" target="_blank" rel="noopener">DM Serif Text</a></li><li><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Inter</a></li></ol>
+<p class="muted">On each page: <b>Get font › Download all</b> › open the zip › right-click the font files › <b>Install</b>. For clients, send <b>PDF</b> or <b>PowerPoint, exact look</b>: they look right everywhere.</p></div></div>
 <div class="modal" id="howModal" hidden><div class="card" style="width:min(520px,100%)"><button class="xbtn" data-close="howModal" aria-label="Close" title="Close (Esc)">×</button><h2>How to use</h2>
 <ol class="how"><li><b>New deck</b> › copy the prompt into any AI › paste its answer › <b>Create slides</b>.</li><li>Click any text on a slide to change it. Red marks show what to check.</li><li><b>Checklist</b> before sending.</li><li><b>Download</b> › PDF, PowerPoint or Deck file.</li><li>Move a deck: <b>Copy deck</b> here, <b>Paste deck</b> there.</li></ol>
 <p class="muted">Your work saves itself in this browser. Sign in with Google to keep it in your own Drive.</p></div></div>
@@ -471,7 +486,7 @@ header .row1 button{flex:none;white-space:nowrap}
 @page{size:720px 405px;margin:0}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff;min-width:0}
-  header,.side,.modal,#toast,.tag,.warn,#hdl,.ckbar{display:none!important}
+  header,.side,.modal,#toast,.tag,.warn,#hdl,.ckbar,#deckBox,#instBtn,#srcWarn{display:none!important}
   #deck .ed.chk{outline:none!important}
   .app{display:block;height:auto}.center{overflow:visible;padding:0}
   .deck{display:block;gap:0}
@@ -540,7 +555,7 @@ function contactFrom(p){const line={label:p.email?"Email: "+p.email+"  ·":"",te
    ===================================================================== */
 const tpl=name=>clone(TEMPLATES().find(t=>t[0]===name)[1]);
 const SAMPLE_NOTES={
-"Sample - Green Leaf Cafe brand refresh":`SLIDE 1 · COVER
+"Sample - Green Leaf Café - Brand refresh":`SLIDE 1 · COVER
 Client: Green Leaf Café
 Event: Brand refresh · Pune
 Line: Brand & menu design proposal
@@ -585,7 +600,7 @@ Advance: 50%
 Excluded: Printing and photography.
 
 SLIDE 6 · THANKS`,
-"Sample - Orbit Robotics trade show booth":`SLIDE 1 · COVER
+"Sample - Orbit Robotics - Trade show booth":`SLIDE 1 · COVER
 Client: Orbit Robotics
 Event: Tech Expo 2027 · 10–12 March, Bengaluru
 Line: Exhibition booth proposal & estimate
@@ -727,7 +742,7 @@ function render(){
   $("deck").innerHTML=data.slides.map((s,si)=>`<div class="wrap${si===cur?" cur":""}" data-w="${si}"><span class="tag">${si+1}</span>${slideHTML(s,si,true)}</div>`).join("");
   document.querySelectorAll("#deck .ed").forEach(e=>{e.contentEditable="true";e.spellcheck=true;});
   sels=sels.filter(x=>data.slides[x.si]);
-  renderThumbs();fit();markSel();showProps();save();paintChecks();
+  renderThumbs();fit();markSel();showProps();save();paintChecks();setMain();
   const full=data.slides.length>=MAXS;$("newBtn").disabled=full;$("newWhy").hidden=!full;
 }
 function renderThumbs(){$("thumbs").innerHTML=data.slides.map((s,si)=>`<div class="th${si===cur?" cur":""}" data-si="${si}"><span>${si+1}</span><div class="frame">${slideHTML(s,si,false)}</div></div>`).join("");
@@ -923,10 +938,10 @@ $("gallery").onclick=async e=>{const x=e.target.closest("[data-myx]");if(x){e.st
   const b=e.target.closest("[data-t],[data-my]");if(!b||data.slides.length>=MAXS)return;
   const s=b.dataset.t!=null?clone(TEMPLATES()[+b.dataset.t][1]):clone(lib[+b.dataset.my].slide);
   data.slides.splice(cur+1,0,s);$("gallery").hidden=true;cur++;clearSel();render();setCur(cur,true);};
-const closeMenus=()=>{document.querySelectorAll("header .dd").forEach(d=>d.hidden=true);document.querySelectorAll(".mb.on").forEach(b=>b.classList.remove("on"));};
+const closeMenus=()=>{document.querySelectorAll("header .dd").forEach(d=>d.hidden=true);document.querySelectorAll("[data-dd].open").forEach(b=>b.classList.remove("open"));};
 document.addEventListener("click",e=>{if(!e.target.closest(".newwrap"))$("gallery").hidden=true;if(!e.target.closest(".menuwrap"))closeMenus();});
-document.querySelectorAll(".mb").forEach(b=>{b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=!d.hidden;closeMenus();if(!was){d.hidden=false;b.classList.add("on");if(b.dataset.dd==="fileMenu")drawFileMenu();}};
-  b.onmouseenter=()=>{if(document.querySelector(".mb.on")&&!b.classList.contains("on"))b.click();};});
+document.querySelectorAll("[data-dd]").forEach(b=>{b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=!d.hidden;closeMenus();if(!was){d.hidden=false;b.classList.add("open");if(b.dataset.dd==="fileMenu")drawFileMenu();}};
+  if(b.classList.contains("mb"))b.onmouseenter=()=>{if(document.querySelector(".mb.open")&&!b.classList.contains("open"))b.click();};});
 $("libBtn").onclick=async()=>{const s=data.slides[cur];const n=await ask("Save to my slides","Name for this slide in your library:",plain(s.heading||s.title||s.label||TYPENAME[s.type]));
   if(!n)return;lib.unshift({name:n,slide:clone(s)});if(saveLib())toast("Saved to My slides. Find it under + New slide.");};
 $("thumbs").addEventListener("click",e=>{const t=e.target.closest(".th");if(t)setCur(+t.dataset.si,true);});
@@ -964,8 +979,8 @@ function save(){try{gQueue();}catch(e){}const j=JSON.stringify(data);
       for(let i=r.length-1;i>0;i--){localStorage.removeItem("qm_d_"+r[i].id);r.splice(i,1);try{localStorage.setItem("qm_d_"+data.id,j);e=null;break;}catch(e2){}}
       if(e)throw e;}
     localStorage.setItem("qm_recent",JSON.stringify(r));localStorage.setItem("qm_cur",data.id);saveOk=true;
-    $("saveState").className="";$("saveState").textContent="Saved on this laptop · "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
-  catch(e){saveOk=false;$("saveState").className="bad";$("saveState").textContent="Not saved: use File › Save file";}}
+    $("saveState").className="";$("saveState").textContent="Saved ✓ on this laptop · "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
+  catch(e){saveOk=false;$("saveState").className="bad";$("saveState").textContent="Not saved here: click Save file (bottom right)";}}
 function updUndo(){$("undoBtn").disabled=!hist.length;$("redoBtn").disabled=!fut.length;}
 function undo(){if(!hist.length)return;fut.push(lastJ);lastJ=hist.pop();data=JSON.parse(lastJ);clearSel();cur=Math.min(cur,data.slides.length-1);render();}
 function redo(){if(!fut.length)return;hist.push(lastJ);lastJ=fut.pop();data=JSON.parse(lastJ);clearSel();cur=Math.min(cur,data.slides.length-1);render();}
@@ -980,14 +995,14 @@ addEventListener("beforeunload",e=>{flush();if(!saveOk){e.preventDefault();e.ret
 const fname=()=>(data.name||"Quote").replace(/[\\/:*?"<>|#&']+/g,"").replace(/\s+/g," ").trim()||"Quote";
 function download(blob,name){try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Downloaded "+name);}
   catch(e){toast("Downloads are blocked here. Open your downloaded FastAIQuotation file.");}}
-function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.8.1 Fix · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
+function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.9 Done · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
   $("recentList").innerHTML=r.length?r.map(x=>`<button data-rec="${esc(x.id)}">${esc(x.name)} <span style="color:#9a9a9a">· ${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></button>`).join(""):`<p class="muted" style="padding:0 10px">Your last 10 decks appear here.</p>`;
   $("sampleList").innerHTML=Object.keys(SAMPLES).map(k=>`<button data-sam="${esc(k)}">${esc(k)}</button>`).join("");}
 const menuClick=async e=>{const b=e.target.closest("button");if(!b)return;closeMenus();
   if(b.dataset.rec){try{const d=JSON.parse(localStorage.getItem("qm_d_"+b.dataset.rec));if(!d)throw 0;load(d,true);toast("Opened "+d.name);}catch(err){toast("That deck could not be opened.");}return;}
   if(b.dataset.sam){load(SAMPLES[b.dataset.sam]());toast("Sample opened.");return;}
   const m=b.dataset.m;
-  if(m==="dup"){const n=await ask("Duplicate deck for a new client","New file name (your current deck stays in Recent decks):",fname()+" copy");if(!n)return;
+  if(m==="dup"){const n=await ask("Duplicate deck for a new client","Name for the copy (the original stays in Open recent):",fname()+" copy");if(!n)return;
     const d=clone(data);d.name=n;d.cl={};load(d);toast("Copy created: "+n);}
   if(m==="find"){$("fMsg").textContent="";$("findModal").hidden=false;$("fFind").focus();}
   if(m==="sender")openSenders();
@@ -1005,7 +1020,8 @@ const menuClick=async e=>{const b=e.target.closest("button");if(!b)return;closeM
   if(m==="block"){$("addBlock").focus();try{$("addBlock").showPicker();}catch(x){}}
   if(m==="sdup")$("dupBtn").click();if(m==="sup")$("upBtn").click();if(m==="sdown")$("downBtn").click();if(m==="slib")$("libBtn").click();if(m==="sdel")$("delBtn").click();
   if(m==="pdf")$("pdfBtn").click();if(m==="ppt")$("pptBtn").click();if(m==="json")$("jsonBtn").click();
-  if(m==="cl")$("clBtn").click();if(m==="how")$("howModal").hidden=false;};
+  if(m==="cl")$("clBtn").click();if(m==="how")$("howModal").hidden=false;if(m==="fonts")$("fontModal").hidden=false;
+  if(m==="pptimg")exportPptImg();};
 document.querySelectorAll("header .dd").forEach(d=>d.onclick=menuClick);
 async function importDeckText(t){t=String(t||"").trim();if(!t){toast("Nothing copied yet. Click Copy deck first.");return;}
   let d=null;try{const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(j&&Array.isArray(j.slides)&&j.slides.length)d=j;}catch(e){}
@@ -1379,7 +1395,7 @@ $("chkBtn").onclick=nextCheck;
    12c. APP (v5.7): install button, offline copy, JSON export, Google Drive (optional)
    ===================================================================== */
 if(document.documentElement.innerHTML.includes("__F_"+"DMSans__"))$("srcWarn").hidden=false;
-$("jsonBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}saveFile();toast("Deck file saved. Open it later with File › Open file.");};
+$("jsonBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}saveFile();toast("Deck file downloaded. Open it later with File › Open deck file.");};
 const onWeb=/^https?:$/.test(location.protocol)&&!inPreview;
 let instEvt=null;
 if(onWeb&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
@@ -1450,8 +1466,28 @@ $("gDel").onclick=()=>{try{localStorage.removeItem("qm_gkey");}catch(e){}$("gKey
    ===================================================================== */
 let busy=false;
 const previewMsg="Downloads are blocked in this preview. Click Copy deck, then Paste deck on your website.";
-$("pdfBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}if(busy)return;clearSel();document.activeElement?.blur();
-  document.title=fname();try{window.print();}catch(e){toast("Printing is blocked here. Open your downloaded FastAIQuotation file.");}};
+/* slide pictures (exact look): each slide drawn into an image at 2.5x */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("image"));i.src=src;});
+async function slideImages(onStep){await document.fonts.ready;const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  const host=document.createElement("div");host.style.cssText="position:fixed;left:-30000px;top:0";document.body.appendChild(host);const out=[];const K=2.5;
+  try{for(const [si,s] of data.slides.entries()){if(onStep)onStep(si+1,data.slides.length);
+    host.innerHTML=slideHTML(s,si,false);const root=host.firstElementChild;fitSlide(root);
+    const w=document.createElement("div");w.setAttribute("xmlns","http://www.w3.org/1999/xhtml");w.style.cssText="width:720px;height:405px;overflow:hidden;background:#fff;margin:0";
+    const st=document.createElement("style");st.textContent=css;w.appendChild(st);w.appendChild(root.cloneNode(true));
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${720*K}" height="${405*K}"><foreignObject x="0" y="0" width="720" height="405" transform="scale(${K})">${new XMLSerializer().serializeToString(w)}</foreignObject></svg>`;
+    const img=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));try{await img.decode();}catch(e){}await new Promise(r=>setTimeout(r,60));
+    const c=document.createElement("canvas");c.width=720*K;c.height=405*K;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0);
+    out.push(c.toDataURL("image/jpeg",0.9));}}finally{host.remove();}return out;}
+async function exportRun(label,fn){if(inPreview){toast(previewMsg);return;}if(busy)return;busy=true;clearSel();document.activeElement?.blur();toast(label+"…");
+  try{await fn();}catch(e){toast("Couldn't make the file. Please try again.");}finally{busy=false;}}
+$("pdfBtn").onclick=()=>exportRun("Making PDF",async()=>{if(!window.jspdf)throw new Error("pdf");const imgs=await slideImages();
+  const pdf=new jspdf.jsPDF({orientation:"landscape",unit:"pt",format:[720,405],compress:true});
+  imgs.forEach((d,i)=>{if(i)pdf.addPage([720,405],"landscape");pdf.addImage(d,"JPEG",0,0,720,405);});
+  pdf.setProperties({title:data.name||"FastAIQuotation"});download(pdf.output("blob"),fname()+".pdf");});
+function exportPptImg(){exportRun("Making PowerPoint",async()=>{await loadPpt();const imgs=await slideImages();const P=new PptxGenJS();P.layout="LAYOUT_16x9";P.title=data.name||"FastAIQuotation";
+  imgs.forEach(d=>{const sl=P.addSlide();sl.addImage({data:d,x:0,y:0,w:10,h:5.625});});download(await P.write({outputType:"blob"}),fname()+".pptx");});}
+function setMain(){try{const has=data&&data.slides.some(x=>x.type==="content"&&(x.blocks||[]).length);$("dlTop").classList.toggle("main",!!has);$("importBtn").classList.toggle("main",!has);}catch(e){}}
+$("saveFileBtn").onclick=()=>$("jsonBtn").click();
 function loadPpt(){return new Promise((ok,no)=>{if(window.PptxGenJS)return ok();/* built in below; CDN only as a fallback */const s=document.createElement("script");
   s.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";s.onload=ok;s.onerror=()=>no(new Error("PPT export needs internet the first time."));document.head.appendChild(s);});}
 const IN=v=>v/72;
@@ -1508,9 +1544,9 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
    14. SHORTCUTS + START
    ===================================================================== */
 document.addEventListener("keydown",e=>{const typing=e.target.closest&&e.target.closest(".ed,input,textarea,select");const mod=e.ctrlKey||e.metaKey;
-  if(e.key==="Escape"){if(importing)return;["imModal","findModal","sendModal","aiModal","clModal","drvModal","howModal"].forEach(id=>$(id).hidden=true);$("gallery").hidden=true;closeMenus();return;}
+  if(e.key==="Escape"){if(importing)return;["imModal","findModal","sendModal","aiModal","clModal","drvModal","howModal","fontModal"].forEach(id=>$(id).hidden=true);$("gallery").hidden=true;closeMenus();return;}
   if(!$("imModal").hidden&&mod&&e.key==="Enter"){e.preventDefault();doImport();return;}
-  if(!$("imModal").hidden||!$("askModal").hidden||!$("findModal").hidden||!$("sendModal").hidden||!$("aiModal").hidden||!$("clModal").hidden||!$("drvModal").hidden||!$("howModal").hidden)return;
+  if(!$("imModal").hidden||!$("askModal").hidden||!$("findModal").hidden||!$("sendModal").hidden||!$("aiModal").hidden||!$("clModal").hidden||!$("drvModal").hidden||!$("howModal").hidden||!$("fontModal").hidden)return;
   if(mod&&e.key.toLowerCase()==="s"){e.preventDefault();saveFile();}
   else if(mod&&e.key.toLowerCase()==="d"){e.preventDefault();dupSlide();}
   else if(mod&&!typing&&e.key.toLowerCase()==="z"&&!e.shiftKey){e.preventDefault();undo();}
@@ -1523,9 +1559,10 @@ if(!start)try{const id=localStorage.getItem("qm_cur");if(id)start=JSON.parse(loc
 const S1=Object.keys(SAMPLES)[0];try{if(start&&start.slides)load(start,true);else load(SAMPLES[S1]());}catch(e){load(SAMPLES[S1]());}
 drawSenders();
 document.fonts&&document.fonts.ready.then(()=>{fit();renderThumbs();});
-setTimeout(()=>{const bk=backupNote();let shown=false;try{shown=sessionStorage.getItem("qm_bknote")==="1";sessionStorage.setItem("qm_bknote","1");}catch(e){}if(bk.due&&!shown&&!inPreview)toast(bk.t?"It's been "+bk.days+" days since your last backup: File › Save file.":"Tip: keep a backup of your decks with File › Save file.");},2500);
+setTimeout(()=>{const bk=backupNote();let shown=false;try{shown=sessionStorage.getItem("qm_bknote")==="1";sessionStorage.setItem("qm_bknote","1");}catch(e){}if(bk.due&&!shown&&!inPreview)toast(bk.t?"It's been "+bk.days+" days since your last backup. Click Save file (bottom right).":"Tip: keep a backup with Save file (bottom right).");},2500);
 }
 </script>
 <script>__PPTXLIB__</script>
+<script>__JSPDFLIB__</script>
 </body>
 </html>

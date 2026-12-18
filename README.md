@@ -1,4 +1,4 @@
-# FastAIQuotation · v5.8.1 Fix · 18 Dec 2026
+# FastAIQuotation · v5.9 Done · 18 Dec 2026
 
 **Turn a client conversation into a polished quotation deck in minutes.**
 Paste slide notes from any AI (ChatGPT, Gemini, Claude) or type them yourself. FastAIQuotation builds the slides in one fixed, premium design, adds up the totals, marks problems in red right on the slides, and exports PDF or PowerPoint. It works offline, never gets stuck, and keeps everything private in your browser.
@@ -48,7 +48,11 @@ Open your GitHub link in Chrome or Edge. A black **Install app** button shows at
 
 ## Saving your work
 - **Always:** everything auto-saves in this browser.
-- **Offline copies:** **Download** menu › PDF, PowerPoint or Deck file (open a deck file again with File › Open deck file).
+- **Download** (black button, top right):
+  - **PDF** — downloads straight away, looks exactly like the screen.
+  - **PowerPoint, exact look** — looks exactly like the screen on any computer (text is part of each slide picture). Best for clients.
+  - **PowerPoint, editable** — editable text; needs the free DM fonts installed (Help › Fonts for PowerPoint), otherwise PowerPoint swaps the font.
+  - **Deck file** — open it again later with File › Open deck file. Same as **Save file** (bottom right) or Ctrl+S.
 - **Move a deck** (e.g. from the preview to your website): **Copy deck** (bottom right) › on the other page **Paste deck**.
 - **Optional, permanent:** **Sign in with Google**. Each person's decks auto-save into **their own** Google Drive, folder **FastAIQuotation**: a Google Slides copy you can search and read anywhere, plus small tool files in "Tool files (ignore)". Reopen any deck from **File › My saved decks**. Log out at the bottom of the File menu.
 
@@ -59,7 +63,7 @@ Open your GitHub link in Chrome or Edge. A black **Install app** button shows at
 4. A short loading screen shows. Then your slides open. Anything to check is marked **red** on the slide, with a note under it. The top bar shows **"N to check"**: click it to jump to each one.
 5. Fix the text (the mark disappears) or click **OK** to keep it as it is.
 6. Open **Checklist** › tick "Before you send".
-7. **Download › PDF** (Chrome print window: Destination "Save as PDF", Margins "None", tick "Background graphics") or **Download › PowerPoint**.
+7. **Download › PDF** (downloads straight away) or **PowerPoint**.
 
 Red marks and spelling underlines show on screen only. They never appear in the PDF or PPT.
 
