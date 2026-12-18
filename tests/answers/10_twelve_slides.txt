@@ -1,0 +1,67 @@
+SLIDE 1 · COVER
+Client: Many Slides Co
+Event: Big deck
+Line: Long proposal
+
+SLIDE 2 · TEXT
+Small: Part 2
+Large: Topic number 2 heading
+- One
+- Two
+- Three
+- Four
+- Five
+- Six
+- Seven
+- Eight
+Para: Paragraph for slide 2.
+
+SLIDE 3 · TEXT
+Small: Part 3
+Large: Topic number 3 heading
+Para: Paragraph for slide 3.
+
+SLIDE 4 · TEXT
+Small: Part 4
+Large: Topic number 4 heading
+Para: Paragraph for slide 4.
+
+SLIDE 5 · TEXT
+Small: Part 5
+Large: Topic number 5 heading
+Para: Paragraph for slide 5.
+
+SLIDE 6 · TEXT
+Small: Part 6
+Large: Topic number 6 heading
+Para: Paragraph for slide 6.
+
+SLIDE 7 · TEXT
+Small: Part 7
+Large: Topic number 7 heading
+Para: Paragraph for slide 7.
+
+SLIDE 8 · TEXT
+Small: Part 8
+Large: Topic number 8 heading
+Para: Paragraph for slide 8.
+
+SLIDE 9 · TEXT
+Small: Part 9
+Large: Topic number 9 heading
+Para: Paragraph for slide 9.
+
+SLIDE 10 · TEXT
+Small: Part 10
+Large: Topic number 10 heading
+Para: Paragraph for slide 10.
+
+SLIDE 11 · TEXT
+Small: Part 11
+Large: Topic number 11 heading
+Para: Paragraph for slide 11.
+
+SLIDE 12 · TEXT
+Small: Part 12
+Large: Topic number 12 heading
+Para: Paragraph for slide 12.

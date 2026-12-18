@@ -1,0 +1,11 @@
+SLIDE 1 · COVER
+Client: <img src=x onerror="window.__x=1">Evil Co
+Event: <script>window.__x=2</script>Test
+Line: javascript:alert(1)
+
+SLIDE 2 · TEXT
+Small: Links
+Large: Safe text only
+Para: [click](javascript:alert(1)) and <b onmouseover="window.__x=3">bold</b>
+
+SLIDE 3 · THANKS

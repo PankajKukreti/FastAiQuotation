@@ -1,0 +1,7 @@
+Here is the JSON:
+```json
+{"promptVersion":"v4.4","name":"Old JSON deck","slides":[
+ {"type":"cover","label":"Brand design","title":"Cedar Books","prepared_for":"Cedar Books","date":"January 2027"},
+ {"type":"content","label":"Scope","heading":"What we can offer","blocks":[{"t":"bullets","items":["Logo refresh","Bookmark design · 2"]}]},
+ {"type":"thanks","title":"Thanks!"}]}
+```

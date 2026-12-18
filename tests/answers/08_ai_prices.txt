@@ -1,0 +1,19 @@
+SLIDE 1 · COVER
+Client: Lotus Interiors
+Event: Showroom brochure
+Line: Brochure design proposal
+
+SLIDE 2 · TEXT
+Small: Overview
+Large: A brochure clients keep
+Para: The full project will cost around ₹45,000 including revisions.
+- Design of 12 pages for Rs. 30000
+
+SLIDE 3 · PRICE
+Small: Estimate
+Large: Estimated investment
+Row: Brochure design · 12 pages |
+Total: auto
+Fine print: Indicative project budget: ₹40,000–₹55,000.
+
+SLIDE 4 · THANKS

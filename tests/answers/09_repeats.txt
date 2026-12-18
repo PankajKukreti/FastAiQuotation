@@ -1,0 +1,16 @@
+SLIDE 1 · COVER
+Client: Atlas Logistics
+Event: Annual report 2026
+Line: Report design proposal
+
+SLIDE 2 · TEXT
+Small: Approach
+Large: Estimated design approach
+Para: To be confirmed after the first call.
+
+SLIDE 3 · TEXT
+Small: Plan
+Large: Estimated delivery plan
+Para: Details to follow.
+
+SLIDE 4 · THANKS
