@@ -1,10 +1,101 @@
 # RULES — FastAIQuotation (read this first, every time)
-Version: v5.7 App · 18 Dec 2026
+Version: v5.8.1 Fix · 18 Dec 2026
 
 > **Rule zero: never write code, change files or build anything until the owner says "code".**
 > "Give me the code / the package" is NOT "code". Repeat the request back and wait.
 
 ---
+
+## Part 0 — UI/UX basics (read before building ANY screen)
+Sources: Nielsen's 10 usability heuristics (nngroup.com), Laws of UX (lawsofux.com), Shneiderman's 8 golden rules, design-system button guidelines (Apple, Visa, eBay, Elastic), NN/g on empty states.
+
+### A. The 10 usability heuristics (Nielsen)
+1. Show what's happening — quick feedback for every action ("Saved", "Copied ✓", loading).
+2. Speak the user's language — everyday words, no internal jargon.
+3. Easy way out — × and Esc on every window, Undo/Redo.
+4. Be consistent — same thing, same word, same place, same look; follow the conventions of tools people already use.
+5. Prevent errors — design so the mistake can't happen; confirm only risky actions.
+6. Show, don't make people remember — options visible, not hidden.
+7. Shortcuts for regular users — Ctrl+Z, Ctrl+S, Ctrl+V, Ctrl+Enter.
+8. Keep it clean — every extra element competes with the important ones.
+9. Clear error messages — what went wrong + how to fix it, in plain words.
+10. Help when needed — short, task-based, concrete steps.
+
+### B. Laws of UX
+11. Jakob's law — work like the tools people already know (Google Slides layout). Don't reinvent.
+12. Proximity — actions of the same type sit together; different types sit apart.
+13. Similarity — things that do the same job look the same.
+14. Common region — a group lives inside one box or panel.
+15. Hick's law — fewer choices = faster decisions; short menus.
+16. Fitts's law — important buttons big and easy to reach.
+17. One highlighted (primary) button per screen or window; everything else plain.
+18. Never make Delete the highlighted button; keep it last in its group.
+19. Button words: short (under four words), start with a verb.
+20. Small chunks — 3–5 items per group.
+
+### C. Layout and reading order
+21. Read left to right, top to bottom: logo, file name, then menus at the top left.
+22. Main action at the top right (like Share in Google Slides).
+23. Menu strip order like Google: File · Edit · Insert · Slide · Download · Help.
+24. Main work in the centre; slide list left; slide settings right.
+25. Keep the same element in the same place on every screen.
+26. Align everything to a grid; numbers line up in one column; totals line up with the numbers above.
+27. Labels line up with the labels above them.
+28. Consistent spacing: same gaps between the same kinds of things.
+29. Nothing ever cut off or outside the window at any width; overflow folds into a menu.
+30. No horizontal scrolling of the app.
+
+### D. States (never show something broken)
+31. Every screen has five states designed: normal, empty, loading, error, partly filled.
+32. Never a blank screen — always content, a hint, or a clear message.
+33. Empty states say what goes there and how to add it.
+34. Loading: show a skeleton or spinner within 0.5 s, with a specific message ("Building slides…").
+35. Errors: next to where they happened, with a way to fix them.
+36. Never show a raw error, code, "undefined", "null", "NaN" or a placeholder like __NAME__.
+37. A button that can't work right now is hidden or disabled with a reason — never a dead button.
+38. A feature that isn't set up yet (e.g. sign-in without Client ID) is hidden, not broken.
+39. Failed saves are retried and said plainly; work is never silently lost.
+40. Long waits are capped; then fall back and say so.
+
+### E. Feedback and interaction
+41. Every click gets a visible response within 0.1 s (hover, pressed, change).
+42. Confirm success briefly ("Copied ✓"), then get out of the way.
+43. Messages: one short line; no paragraphs in toasts.
+44. Ask for confirmation only for actions that can't be undone.
+45. Support Undo instead of asking "Are you sure?" where possible.
+46. Double-clicks never do the action twice.
+47. Keyboard: Tab order follows the screen, visible focus, Enter = main action, Esc = close.
+48. Shortcuts never fire while typing in a text field.
+49. Menus open on click, close on outside click or Esc; hover moves between open menus.
+50. Popups: × at top right, one highlighted button, Esc closes.
+
+### F. Text and words
+51. Everyday words: Download, Open, Make a copy, Your details — not Export JSON, Import, Senders.
+52. Same word for the same thing everywhere.
+53. Sentence case for UI text.
+54. Numbers formatted the same everywhere (₹50,000; 18 Dec 2026).
+55. Tooltips explain icon-only buttons.
+
+### G. Colour and emphasis
+56. Black = the one main action. Grey/outline = everything else.
+57. Red = only problems. Yellow = only on slides (things to remember).
+58. Don't highlight anything that doesn't need attention.
+59. Text contrast always readable; never light grey on white for important text.
+60. Animations 0.5 s or longer, ease-in-out, and off when the computer asks for reduced motion.
+
+### H. Data safety and trust
+61. Auto-save everything; nothing lost on refresh or crash.
+62. Say plainly where data is stored.
+63. Moving data between places takes at most 2 clicks (Copy deck → Paste deck).
+64. Never delete user data without a clear, undoable step.
+65. Optional features (Google, Gemini) never block the basic tool.
+
+### I. Before handing over (checklist)
+66. Try it at a small window width: nothing cut off.
+67. Open every menu and window once: nothing empty or broken.
+68. Read every word as a first-time user: is it clear in 10 seconds?
+69. Count clicks for the 3 most common tasks: 3 or fewer.
+70. Compare with Google Slides: would a Slides user know where everything is?
 
 ## Part A — Master rulebook (applies to every app, feature and update)
 1. **STRICT "CODE" GATE:** never write code, make changes or compile until the owner finishes all feedback and explicitly says "code". Until then: collect information, discuss, answer yes/no, confirm what will be done.
@@ -112,6 +203,15 @@ Full values: DESIGN.md.
 71. **Google sign-in is optional and per user:** each user saves into **their own** Google Drive (folder FastAIQuotation: Google Slides copy + "Tool files (ignore)"). Permission asked: only files the tool creates (drive.file). No owner credits, billing or accounts involved. Logout at the bottom of the File menu. Hidden until `config.js` has a Client ID.
 72. **Never upload `src/index.src.html` as the main `index.html`.** The main index.html is ≈2.6 MB; the source is ≈125 KB. The source shows a red warning if opened.
 
+73. **Google Slides layout:** logo + file name, then File · Edit · Insert · Slide · Download · Help at the top left; Checklist · Sign in · **New deck** (only black button) at the top right.
+74. **This deck box** (bottom right, always visible): Copy deck · Paste deck; Install app below it (plain, not black). Ctrl+V anywhere opens a copied deck.
+75. **Totals line up** with the table's columns: "Total" under the service names, the amount under the amounts.
+76. Plain words: Download (not Export), Your details (not Senders), Make a copy, Create slides, Open recent, Smart clean-up.
+
+77. **Never a blank screen.** Before sending ANY version, open it on a web address (http/https, not only file://) and inside a frame (like the Claude preview); it must show slides with no errors. Always done, even when feature testing is skipped. (v5.7–v5.8 went blank because a check only failed on web addresses.)
+78. A bug report is not "code": explain the cause and wait for "code" before fixing.
+79. No clutter, no duplicate information on any screen.
+
 ## Part H — Lessons from earlier versions (don't repeat these mistakes)
 - AI answers rarely follow a format exactly: never rely on one format; always have a fallback.
 - AIs add filler ("Payment terms to be confirmed"), invent slides ("Four steps…") and put sentences in sub-headings: the prompt says no, and the tool marks it.
@@ -120,7 +220,8 @@ Full values: DESIGN.md.
 - Copy buttons need visible feedback ("Copied ✓") and a fallback.
 - Hidden popups must use `[hidden]{display:none!important}`; inputs must stay white in dark mode.
 - The preview window blocks print and downloads: export works in the downloaded file.
-- Coding before "code" wastes the owner's time. Always wait.
+- Coding before "code" wastes the owner's time. Always wait — even for a crash fix.
+- v5.7–v5.8 opened blank on web addresses (a value was used before it was set). Testing only as a local file hid it. Always do the web-address open check (rule 77).
 
 ## Part I — Future (not now)
 Private live link (Cloudflare Pages + Access, Gmail only) · Save all / Open all decks · Google Drive/Slides copy on export · mobile · Columns/Rows blocks.

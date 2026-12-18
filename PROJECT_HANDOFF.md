@@ -1,5 +1,5 @@
 # PROJECT HANDOFF — FastAIQuotation
-**Current version:** v5.7 App · 18 Dec 2026
+**Current version:** v5.8.1 Fix · 18 Dec 2026
 **Read first:** RULES.md (rule zero: no code until the owner says "code").
 
 ## What it is

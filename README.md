@@ -1,4 +1,4 @@
-# FastAIQuotation · v5.7 App · 18 Dec 2026
+# FastAIQuotation · v5.8.1 Fix · 18 Dec 2026
 
 **Turn a client conversation into a polished quotation deck in minutes.**
 Paste slide notes from any AI (ChatGPT, Gemini, Claude) or type them yourself. FastAIQuotation builds the slides in one fixed, premium design, adds up the totals, marks problems in red right on the slides, and exports PDF or PowerPoint. It works offline, never gets stuck, and keeps everything private in your browser.
@@ -8,6 +8,35 @@ Useful for freelancers, small studios, agencies, event and print vendors, and co
 Optional: connect your own free Google Gemini key for smarter clean-up. Without it, everything still works offline.
 
 ---
+
+## Rules at a glance (full list in RULES.md)
+Anyone changing this tool, person or AI, follows these. Read RULES.md Part 0 before building any screen.
+
+**How we work**
+1. Never write or change code until the owner says **"code"**. Repeat the request back first. A bug report is not "code".
+2. Simplest option. No extras nobody asked for. Never remove or redesign what was approved.
+3. Never invent facts, names or prices. Ask instead.
+
+**Never broken**
+4. **Never a blank screen.** Never a frozen screen, raw error, "undefined" or empty box.
+5. Before sending any version: open it **on a web address** (not only as a file) and inside a frame, and check it shows slides with no errors. Takes 5 seconds; always done, even when feature testing is skipped.
+6. A feature that isn't set up yet is hidden, never a dead button.
+7. Nothing is ever cut off or outside the window, at any width.
+8. Work is never lost: auto-save, clear messages if a save fails.
+
+**Simple to use (UI/UX basics)**
+9. Work like the tools people know (Google Slides layout). Don't reinvent.
+10. Menus at the top left (File · Edit · Insert · Slide · Download · Help); one black main button at the top right.
+11. Same kind of actions sit together; different kinds sit apart.
+12. One highlighted button per screen. Red only for problems. Don't highlight anything that doesn't need attention.
+13. **No clutter. No duplicate information.** The same thing never appears twice on one screen.
+14. Everyday words: Download, Open, Make a copy, Your details.
+15. Common tasks in 3 clicks or fewer. Moving a deck: Copy deck → Paste deck.
+16. Every click gets quick feedback. Messages are one short line.
+17. Esc closes, × on every window, Undo/Redo always available.
+18. Numbers line up; totals sit under the numbers above them.
+19. Animations 0.5 s or longer, ease-in-out.
+20. Every screen is clear in 10 seconds.
 
 ## Open the tool (no installation)
 1. Download `index.html` (or the whole folder).
@@ -19,17 +48,18 @@ Open your GitHub link in Chrome or Edge. A black **Install app** button shows at
 
 ## Saving your work
 - **Always:** everything auto-saves in this browser.
-- **Offline copies:** **Export PDF**, **Export PPT**, **Export JSON** (the deck file; open it again with File › Open file).
+- **Offline copies:** **Download** menu › PDF, PowerPoint or Deck file (open a deck file again with File › Open deck file).
+- **Move a deck** (e.g. from the preview to your website): **Copy deck** (bottom right) › on the other page **Paste deck**.
 - **Optional, permanent:** **Sign in with Google**. Each person's decks auto-save into **their own** Google Drive, folder **FastAIQuotation**: a Google Slides copy you can search and read anywhere, plus small tool files in "Tool files (ignore)". Reopen any deck from **File › My saved decks**. Log out at the bottom of the File menu.
 
 ## Make a deck (daily use)
 1. Click **Checklist** (top) and collect what's in "Before you start".
 2. Click **New deck** › **Copy prompt** › paste it into any AI › answer its 2–3 questions.
-3. Copy the AI's slide notes › paste them in box 2 › **Import** (or Ctrl+Enter).
+3. Copy the AI's slide notes › paste them in box 2 › **Create slides** (or Ctrl+Enter).
 4. A short loading screen shows. Then your slides open. Anything to check is marked **red** on the slide, with a note under it. The top bar shows **"N to check"**: click it to jump to each one.
 5. Fix the text (the mark disappears) or click **OK** to keep it as it is.
 6. Open **Checklist** › tick "Before you send".
-7. **Export PDF** (Chrome print window: Destination "Save as PDF", Margins "None", tick "Background graphics") or **Export PPT**.
+7. **Download › PDF** (Chrome print window: Destination "Save as PDF", Margins "None", tick "Background graphics") or **Download › PowerPoint**.
 
 Red marks and spelling underlines show on screen only. They never appear in the PDF or PPT.
 
@@ -45,13 +75,13 @@ Sign-in stays hidden until this is done. It costs nothing and links nobody's dat
 (Google renames these screens now and then; the labels may differ slightly.)
 
 ## First-time setup (once)
-- **File › Senders…**: your name, email, portfolio and terms link (used on the cover and the Thanks slide). Add more people like email signatures, then pick one from the **Sender** dropdown in New deck.
+- **File › Your details…**: your name, email, portfolio and terms link (used on the cover and the Thanks slide). Add more people like email signatures, then pick one from the **Sender** dropdown in New deck.
 - **New deck › "Your standard fine print"**: your payment terms, revisions, file formats and validity.
 - **Thanks slide**: click the terms line and type your own terms link.
 
 ## Optional: Gemini clean-up (free key)
 1. Go to **aistudio.google.com** › sign in with your Google account › **Get API key** › **Create API key** › copy it.
-2. In FastAIQuotation: **File › AI clean-up (Gemini)…** › paste the key › **Save**.
+2. In FastAIQuotation: **File › Smart clean-up (Gemini)…** › paste the key › **Save**.
 3. In New deck, tick **Clean with Gemini**. If Gemini is offline, slow (more than 10 seconds) or returns something odd, the built-in cleaner is used automatically.
 - The key is saved only in this browser on this laptop. It is never in the file or on GitHub.
 - Free plan: Google may review text sent to it. Untick "Clean with Gemini" for confidential clients.
