@@ -1,4 +1,4 @@
-# FastAIQuotation · v5.5 Safe · 18 Dec 2026
+# FastAIQuotation · v5.6 Sender · 18 Dec 2026
 
 **Turn a client conversation into a polished quotation deck in minutes.**
 Paste slide notes from any AI (ChatGPT, Gemini, Claude) or type them yourself. FastAIQuotation builds the slides in one fixed, premium design, adds up the totals, marks problems in red right on the slides, and exports PDF or PowerPoint. It works offline, never gets stuck, and keeps everything private in your browser.
@@ -26,7 +26,7 @@ Optional: connect your own free Google Gemini key for smarter clean-up. Without 
 Red marks and spelling underlines show on screen only. They never appear in the PDF or PPT.
 
 ## First-time setup (once)
-- **File › Senders…**: your name, email and portfolio link (used on the cover and the Thanks slide).
+- **File › Senders…**: your name, email, portfolio and terms link (used on the cover and the Thanks slide). Add more people like email signatures, then pick one from the **Sender** dropdown in New deck.
 - **New deck › "Your standard fine print"**: your payment terms, revisions, file formats and validity.
 - **Thanks slide**: click the terms line and type your own terms link.
 

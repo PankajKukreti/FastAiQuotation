@@ -65,7 +65,7 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
       <hr>
       <h4>Recent decks</h4><div id="recentList"></div>
       <h4>Samples</h4><div id="sampleList"></div>
-      <div class="ver" id="verLine">FastAIQuotation v5.5 Safe · 18 Dec 2026</div>
+      <div class="ver" id="verLine">FastAIQuotation v5.6 Sender · 18 Dec 2026</div>
     </div></div>
   <button id="chkBtn" class="chkbtn" hidden title="Go to the next red mark"></button>
   <button class="ic" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
@@ -181,6 +181,9 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:60}
 #promptOut{height:120px;font-family:ui-monospace,Consolas,monospace}
 .imrow{justify-content:space-between!important}
+.imleft{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.snd{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--g4)}
+#imSender{height:32px;padding:0 6px;max-width:200px}
 #gmBox{font-size:12px;color:var(--g4)}#gmBox label{display:flex;gap:6px;align-items:center;cursor:pointer}#gmBox a{color:var(--ink)}
 #imBusy{position:absolute;inset:0;background:rgba(255,255,255,.96);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:fadeIn .5s ease-in-out}
 #imBusy[hidden]{display:none!important}
@@ -218,7 +221,7 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
     <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Your standard fine print (used on the price slide when the notes have none)</summary>
       <textarea id="fineStd" style="height:70px;margin-top:6px" aria-label="Standard fine print"></textarea></details>
     <p class="msg" id="imMsg"></p>
-    <div class="r imrow"><span id="gmBox"></span><button id="imGo" class="main" title="Import (Ctrl+Enter)">Import</button></div>
+    <div class="r imrow"><span class="imleft"><label class="snd">Sender <select id="imSender" title="Used on the cover and the Thanks slide. Add more in File › Senders."></select></label><span id="gmBox"></span></span><button id="imGo" class="main" title="Import (Ctrl+Enter)">Import</button></div>
     <div id="imBusy" hidden aria-live="polite"><div class="skel"><div class="sk"><i></i><b></b><u></u><u></u><u></u></div><div class="sk"><i></i><b></b><u></u><u></u><u></u></div><div class="sk"><i></i><b></b><u></u><u></u><u></u></div></div><p id="imStatus">Reading your notes…</p></div>
   </div>
 </div>
@@ -269,7 +272,8 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
     <label class="fld" style="margin-bottom:8px">Sender<select id="sSel" style="height:36px"></select></label>
     <label class="fld" style="margin-bottom:8px">Name<input id="sName" style="height:36px;padding:0 10px"></label>
     <label class="fld" style="margin-bottom:8px">Email<input id="sMail" style="height:36px;padding:0 10px"></label>
-    <label class="fld">Portfolio link<input id="sPort" placeholder="https://…" style="height:36px;padding:0 10px"></label>
+    <label class="fld" style="margin-bottom:8px">Portfolio link<input id="sPort" placeholder="https://…" style="height:36px;padding:0 10px"></label>
+    <label class="fld">Terms link<input id="sTerms" placeholder="https://…/terms" style="height:36px;padding:0 10px"></label>
     <p class="msg" id="sMsg"></p>
     <div class="r" style="justify-content:space-between"><span><button id="sNew">+ New</button> <button id="sDel">Delete</button></span>
       <span><button id="sClose" hidden>Close</button> <button id="sSave">Save</button> <button id="sUse" class="main">Use in this deck</button></span></div>
@@ -405,7 +409,7 @@ header{height:var(--hdr);display:flex;align-items:center;gap:8px;padding:0 12px;
    ===================================================================== */
 const GRAIN="__GRAIN__", DOTS="__DOTS__";
 const MAXS=10, BG0=14, IG0=0;
-const curMonth=()=>new Date().toLocaleString("en-GB",{month:"long",year:"numeric"});
+const curMonth=()=>{const d=new Date();return d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();};
 
 /* =====================================================================
    2. BLOCKS (right side) and TEMPLATES
@@ -431,7 +435,7 @@ function TEMPLATES(){return [
  ["Introduction",{type:"content",label:"Our",heading:"Introduction",blocks:[B("para",{text:"**Thank you for considering us** for your project. Here is how we will work together, what it costs and what you will receive."})]}],
  ["Approach",{type:"content",label:"My approach",heading:"Four steps to a great result",blocks:[B("steps",{items:[{title:"Foundation & Research",text:"Understand the brand and organise content."},{title:"Design Direction",text:"Typography, colours, layouts and visual language."},{title:"Design & Development",text:"Develop the design using the approved direction."},{title:"Finalisation & Delivery",text:"Revisions, print-ready and editable files."}]})]}],
  ["Points",{type:"content",label:"The foundation",heading:"Getting the basics right.",blocks:[B("para",{text:"**The first project is the most important stage because it sets the visual foundation.**"}),B("bullets",{items:["Content organisation and hierarchy","Typography and colour selection","Layout and spacing system"]}),B("box",{text:"**You'll receive:** final design, print-ready PDF and editable source files."})]}],
- ["Pricing",{type:"content",label:"Pricing",heading:"Project investment",blocks:[B("strip",{item:"**First brochure** upto 8 pages",price:"₹00,000"}),B("note",{text:"Includes foundation and design direction."}),B("table",{cols:["Future brochures","Qty","Subtotal"],rows:[["Future brochures upto 8 pages","1","₹00,000"],["Extra page","1","₹00,000"],["Source file","1","Included"]]}),B("box",{text:"Invoices will be raised on the **30th of every month.**",center:true})]}],
+ ["Pricing",{type:"content",label:"Pricing",heading:"Project investment",blocks:[B("strip",{item:"**First brochure** up to 8 pages",price:"₹00,000"}),B("note",{text:"Includes foundation and design direction."}),B("table",{cols:["Future brochures","Qty","Subtotal"],rows:[["Future brochures up to 8 pages","1","₹00,000"],["Extra page","1","₹00,000"],["Source file","1","Included"]]}),B("box",{text:"Invoices will be raised on the **30th of every month.**",center:true})]}],
  ["Price quote",{type:"content",label:"Estimated",heading:"Price Quote",blocks:[B("para",{text:"Here’s a breakdown of the price. We expect a **50% upfront payment** before we start and the rest when the project is completed."}),B("table",{cols:["Name","Price","Qty","Subtotal"],rows:[["Upfront payment - 50%","₹00,000","1","₹00,000"],["Final payment - 50%","₹00,000","1","₹00,000"]],total:{label:"Subtotal:",value:"₹00,000"}}),B("caps",{text:"All amounts are inclusive of government tax"})]}],
  ["Terms",{type:"content",label:"Working terms",heading:"Timeline & revisions",blocks:[B("numbers",{items:["**Turnaround:** Up to 15 days.","First 2 revision rounds included.","Major design changes quoted separately.","Printing excluded."]})]}],
  ["Payment",{type:"content",label:"Payment & closing",heading:"Payment schedule",blocks:[B("sub",{text:"First project"}),B("bullets",{items:["**30%** advance (non-refundable).","**30%** after design direction approval.","**40%** on final delivery."]}),B("sub",{text:"Future projects"}),B("bullets",{items:["**50%** advance.","**50%** upon delivery."]})]}],
@@ -443,13 +447,13 @@ function TEMPLATES(){return [
 /* =====================================================================
    3. SENDERS (saved once, used in every deck)
    ===================================================================== */
-const DEFAULT_SENDER={name:"Your Name",email:"you@example.com",portfolio:"https://example.com"};
+const DEFAULT_SENDER={name:"Your Name",email:"you@example.com",portfolio:"https://example.com",terms:"https://example.com/terms"};
 let senders=[DEFAULT_SENDER],senderIx=0;
 try{const s=JSON.parse(localStorage.getItem("qm_senders"));if(s&&Array.isArray(s.list)&&s.list.length){senders=s.list;senderIx=Math.min(s.ix|0,s.list.length-1);}}catch(e){}
 const sender=()=>senders[senderIx]||DEFAULT_SENDER;
 const saveSenders=()=>{try{localStorage.setItem("qm_senders",JSON.stringify({list:senders,ix:senderIx}));}catch(e){}};
 function contactFrom(p){const line={label:p.email?"Email: "+p.email+"  ·":"",text:"Portfolio",link:p.portfolio||"",st:{}};if(p.email)line.st.label={link:"mailto:"+p.email};
-  return [line,{label:"For detailed terms and conditions, visit:",text:"example.com/terms",link:"https://example.com/terms",st:{text:{bold:0}}}];}
+  return [line,{label:"For detailed terms and conditions, visit:",text:(p.terms||"https://example.com/terms").replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,""),link:p.terms||"https://example.com/terms",st:{text:{bold:0}}}];}
 
 /* =====================================================================
    4. SAMPLE DECKS
@@ -860,7 +864,7 @@ function check(d){if(!d||!Array.isArray(d.slides))throw new Error('no "slides" l
         if(["bullets","numbers","steps"].includes(b.t)&&!b.items?.length)b.items=BLOCKS[b.t].make().items;});}
     if(s.type==="content"&&s.timeline!==undefined){s.timeline=Array.isArray(s.timeline)?s.timeline.slice(0,6).map(t=>({icon:String(t.icon||""),title:String(t.title||""),hl:String(t.hl||""),date:String(t.date||""),here:!!t.here})):[];}
     if(s.type==="images"){s.images=(Array.isArray(s.images)?s.images:[]).slice(0,3);if(!s.images.length)s.images=[{src:"",desc:"Photo"}];}});
-  d.contact=Array.isArray(d.contact)&&d.contact.length?d.contact:contactFrom(sender());d.name=String(d.name||"Quote");d.id=d.id||newId();return d;}
+  d.contact=Array.isArray(d.contact)&&d.contact.length?d.contact:contactFrom(sender());d.name=String(d.name||"New deck");d.id=d.id||newId();return d;}
 function load(d,keepId){const n=check(d);if(!keepId)n.id=newId();data=n;cur=0;clearSel();hist=[];fut=[];lastJ=null;render();$("center").scrollTop=0;}
 function recent(){try{return JSON.parse(localStorage.getItem("qm_recent"))||[];}catch(e){return [];}}
 function save(){const j=JSON.stringify(data);
@@ -889,7 +893,7 @@ addEventListener("beforeunload",e=>{flush();if(!saveOk){e.preventDefault();e.ret
 const fname=()=>(data.name||"Quote").replace(/[\\/:*?"<>|#&']+/g,"").replace(/\s+/g," ").trim()||"Quote";
 function download(blob,name){try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Downloaded "+name);}
   catch(e){toast("Downloads are blocked here. Open your downloaded FastAIQuotation file.");}}
-function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.5 Safe · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
+function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.6 Sender · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
   $("recentList").innerHTML=r.length?r.map(x=>`<button data-rec="${esc(x.id)}">${esc(x.name)} <span style="color:#9a9a9a">· ${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></button>`).join(""):`<p class="muted" style="padding:0 10px">Your last 10 decks appear here.</p>`;
   $("sampleList").innerHTML=Object.keys(SAMPLES).map(k=>`<button data-sam="${esc(k)}">${esc(k)}</button>`).join("");}
 $("fileBtn").onclick=e=>{e.stopPropagation();const m=$("fileMenu");m.hidden=!m.hidden;if(!m.hidden)drawFileMenu();};
@@ -917,13 +921,14 @@ $("fGo").onclick=()=>{const f=$("fFind").value,r=$("fRep").value;if(!f){$("fMsg"
   $("fMsg").className="msg ok";$("fMsg").textContent=n?`Replaced ${n} time${n>1?"s":""}.`:"Nothing found.";if(n)render();};
 /* senders */
 function openSenders(){$("sMsg").textContent="";drawSenders();$("sendModal").hidden=false;}
-function drawSenders(){$("sSel").innerHTML=senders.map((p,i)=>`<option value="${i}" ${i===senderIx?"selected":""}>${esc(p.name||"Unnamed")}</option>`).join("");const p=sender();$("sName").value=p.name;$("sMail").value=p.email;$("sPort").value=p.portfolio;
+function drawSenders(){$("sSel").innerHTML=senders.map((p,i)=>`<option value="${i}" ${i===senderIx?"selected":""}>${esc(p.name||"Unnamed")}</option>`).join("");const p=sender();$("sName").value=p.name;$("sMail").value=p.email;$("sPort").value=p.portfolio||"";$("sTerms").value=p.terms||"";
   $("sDel").disabled=senders.length<=1;}
 $("sSel").onchange=()=>{senderIx=+$("sSel").value;saveSenders();drawSenders();};
 $("sNew").onclick=()=>{senders.push({name:"New sender",email:"",portfolio:""});senderIx=senders.length-1;saveSenders();drawSenders();$("sName").select();};
 $("sDel").onclick=async()=>{if(senders.length<=1)return;if(!await ask("Delete sender?","“"+sender().name+"” will be removed. Decks already made are not changed."))return;senders.splice(senderIx,1);senderIx=0;saveSenders();drawSenders();$("sendModal").hidden=false;};
-const readSender=()=>{const port=$("sPort").value.trim();if(port&&!safeUrl(port)){$("sMsg").textContent="Portfolio link must start with https://";return false;}
-  senders[senderIx]={name:$("sName").value.trim()||"Unnamed",email:$("sMail").value.trim(),portfolio:port};saveSenders();drawSenders();return true;};
+const readSender=()=>{const port=$("sPort").value.trim(),terms=$("sTerms").value.trim();if(port&&!safeUrl(port)){$("sMsg").textContent="Portfolio link must start with https://";return false;}
+  if(terms&&!/^https:\/\//i.test(terms)){$("sMsg").textContent="Terms link must start with https://";return false;}
+  senders[senderIx]={name:$("sName").value.trim()||"Unnamed",email:$("sMail").value.trim(),portfolio:port,terms};saveSenders();drawSenders();return true;};
 $("sSave").onclick=()=>{if(readSender()){$("sMsg").className="msg ok";$("sMsg").textContent="Saved.";}};
 $("sUse").onclick=()=>{if(!readSender())return;const p=sender();data.slides.forEach(s=>{if(s.type==="cover")s.sender=p.name;});data.contact=contactFrom(p);$("sendModal").hidden=true;render();toast("Sender updated on the cover and Thanks line.");};
 $("sClose").onclick=()=>$("sendModal").hidden=true;
@@ -991,7 +996,7 @@ WRITING RULES (the client's first impression)
 STEP 4 — CHECK before sending: slide count, every Large heading unique, no repeated facts, grammar, format exactly as above.`;}
 $("imAnswer").addEventListener("input",()=>{clearTimeout(window._ia);window._ia=setTimeout(()=>{try{localStorage.setItem("qm_paste",$("imAnswer").value);}catch(e){}},200);});
 $("fineStd").addEventListener("input",()=>{fineStd=$("fineStd").value;try{localStorage.setItem("qm_fine",fineStd);}catch(e){}});
-$("importBtn").onclick=()=>{$("fineStd").value=fineStd;try{const pv=localStorage.getItem("qm_paste");if(pv&&!$("imAnswer").value)$("imAnswer").value=pv;}catch(e){}$("promptOut").value=buildPrompt();$("imMsg").textContent=$("cpMsg").textContent="";drawGm();$("imBusy").hidden=true;$("imModal").hidden=false;};
+$("importBtn").onclick=()=>{$("fineStd").value=fineStd;try{const pv=localStorage.getItem("qm_paste");if(pv&&!$("imAnswer").value)$("imAnswer").value=pv;}catch(e){}$("promptOut").value=buildPrompt();$("imMsg").textContent=$("cpMsg").textContent="";drawGm();drawImSender();$("imBusy").hidden=true;$("imModal").hidden=false;};
 $("copyPrompt").onclick=async()=>{const t=$("promptOut").value,btn=$("copyPrompt");let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
   if(!ok){const ta=$("promptOut");ta.focus();ta.select();ta.setSelectionRange(0,t.length);try{ok=document.execCommand("copy");}catch(e){ok=false;}}
@@ -1231,6 +1236,7 @@ async function doImport(){if(importing)return;const msg=$("imMsg");msg.className
     let d;try{d=parseAnswer(text);}catch(e){d=textSlides(text);}
     if(text!==raw&&(!d.slides||!d.slides.length)){d=parseAnswer(raw);}
     delete d._json;markDeck(d);if(!d.contact)d.contact=contactFrom(sender());
+    if(!d.name){const cv=(d.slides||[]).find(x=>x.type==="cover");const nm=cv?[plain(cv.title||""),plain(cv.pf_label||"")].filter(Boolean).join(" - "):"";d.name=nm.slice(0,80)||"New deck "+curMonth();}
     try{load(d);}catch(e){const t=textSlides(raw);markDeck(t);t.contact=contactFrom(sender());load(t);note+=" The notes were placed as plain text.";}
     $("imAnswer").value="";try{localStorage.removeItem("qm_paste");}catch(e){}
     $("imModal").hidden=true;const n=countChecks();
@@ -1239,6 +1245,8 @@ async function doImport(){if(importing)return;const msg=$("imMsg");msg.className
   catch(e){msg.textContent="Something went wrong while importing. Your notes are still here: please try again.";}
   finally{importing=false;busyOn(false);}}
 $("imGo").onclick=doImport;
+function drawImSender(){$("imSender").innerHTML=senders.map((p,i)=>`<option value="${i}"${i===senderIx?" selected":""}>${esc(p.name||"Unnamed")}</option>`).join("");}
+$("imSender").onchange=()=>{senderIx=+$("imSender").value;saveSenders();};
 /* red marks: stored on each slide as _chk [{o,k,msg}] — screen only, never exported */
 function countChecks(){return data?data.slides.reduce((a,s)=>a+((s._chk||[]).length),0):0;}
 function paintChecks(){if(!data)return;try{

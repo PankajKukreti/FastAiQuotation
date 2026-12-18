@@ -1,4 +1,5 @@
 # Changelog — FastAIQuotation
+- **v5.6 Sender · 18 Dec 2026** — Cover date in short form (18 Dec 2026). Sender dropdown in New deck (like email signatures); Terms link field in Senders. New decks named from the cover. Typo fix: "up to".
 - **v5.5 Safe · 18 Dec 2026** — Renamed to FastAIQuotation. Import never gets stuck (JSON → slide notes → older notes → plain-text slides). Problems marked red on the exact text, with a note under the slide and a "N to check" button; marks clear on edit or with OK and never export. Nothing dropped silently ("Not used" notes). Standard fine print always kept (AI fine print only adds). Built-in cleaner (markdown, emoji, chat text, label typos, other bullet styles). Optional Gemini clean-up with automatic fallback. One-click Import (Ctrl+Enter) with a skeleton loading screen; paste box stays at step 2. Checklist screen. Spell check while editing. Slide number kept clear of full tables. Made-up samples; no personal data. 20 automated import tests.
 - **v5.4 Live** — Fonts and PowerPoint library built in (fully offline). Version line and weekly backup reminder.
 - **v5.3** — Slide numbers (n / total), New deck as the main button.

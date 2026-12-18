@@ -1,5 +1,5 @@
 # RULES — FastAIQuotation (read this first, every time)
-Version: v5.5 Safe · 18 Dec 2026
+Version: v5.6 Sender · 18 Dec 2026
 
 > **Rule zero: never write code, change files or build anything until the owner says "code".**
 > "Give me the code / the package" is NOT "code". Repeat the request back and wait.
@@ -100,6 +100,10 @@ Full values: DESIGN.md.
 61. **Windows never move or hide what you typed.** The paste box stays at step 2. Busy states show a skeleton and a status line; waits are capped, then the tool falls back.
 62. **Pasted text is always plain text.** Nothing pasted can run as code (escaped everywhere; only https, mailto, tel links).
 63. Every import change must pass `tests/run_tests.py` (20 answers: clean, ChatGPT markdown, Gemini bullets, chatty Claude, label typos, missing parts, unknown labels, AI prices, repeats, 12 slides, old JSON, Hinglish/symbols, plain prose, half answer, symbols only, empty slides, unknown types, broken JSON, huge paste, code injection).
+
+64. **Cover date** is today's date in short form, e.g. "18 Dec 2026".
+65. **Senders work like email signatures:** name, email, portfolio and terms link are set once in File › Senders. The New deck window has a Sender dropdown (remembers the last choice); on Import it fills the cover name and the Thanks slide automatically.
+66. **A new deck is named from its cover** (client - line), never a generic "Quote".
 
 ## Part H — Lessons from earlier versions (don't repeat these mistakes)
 - AI answers rarely follow a format exactly: never rely on one format; always have a fallback.
