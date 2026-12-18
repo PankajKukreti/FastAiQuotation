@@ -1,6 +1,7 @@
 /* FastAIQuotation settings — the only file you edit by hand.
-   Google sign-in stays hidden until you paste your Client ID between the quotes below.
-   (It's a public app name for Google, not a password. Safe to keep on GitHub.) */
+   googleClientId: paste your Google Client ID to show "Sign in with Google" (public name, not a password).
+   feedbackEmail:  an email address to show "Send feedback" in the ? menu. Leave empty to hide it. */
 window.FQ_CONFIG = {
-  googleClientId: ""
+  googleClientId: "",
+  feedbackEmail: ""
 };

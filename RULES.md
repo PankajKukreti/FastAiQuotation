@@ -1,5 +1,5 @@
 # RULES — FastAIQuotation (read this first, every time)
-Version: v5.9 Done · 18 Dec 2026
+Version: v5.10 Clean · 18 Dec 2026
 
 > **Rule zero: never write code, change files or build anything until the owner says "code".**
 > "Give me the code / the package" is NOT "code". Repeat the request back and wait.
@@ -11,7 +11,7 @@ Version: v5.9 Done · 18 Dec 2026
 2. Opened on a **web address** and inside a **frame** (like the Claude preview): slides show, no errors.
 3. Window made narrow (1000 px): nothing cut off or overlapping.
 4. Every menu and window opened once: nothing empty, broken or showing old words.
-5. Every download tried (PDF, PowerPoint ×2, Deck file) and the PDF looked at page by page.
+5. Every download tried (PDF, PowerPoint, Deck file); the PDF looked at page by page, its text selectable, every link clicked.
 6. Numbers line up; totals sit under the numbers above.
 7. Google Slides layout, one black button (the next step), everyday words.
 8. Common tasks in 3 clicks or fewer.
@@ -228,6 +228,13 @@ Full values: DESIGN.md.
 80. **Downloads go straight to the file** — no print window. PDF and "PowerPoint, exact look" are pictures of the slides (exact on any computer); "PowerPoint, editable" needs the DM fonts installed.
 81. **The black button is the next step:** Download when the deck has slides, New deck when it's empty.
 82. **This deck box:** Copy deck · Paste deck · Save file. "Saved ✓" next to the file name.
+
+83. **PDF is interactive:** real text with the DM/Inter fonts embedded, words copy with spaces, every link (email, portfolio, terms) clickable. Never a picture-only PDF.
+84. **One PowerPoint (editable).** Fonts download in the ? menu (fonts/FastAIQuotation-fonts.zip, OFL).
+85. **Layout like Google Slides/Figma:** logo; title with menus (File · Edit · Insert · Slide · Download) under it; Checklist · New deck · Download ▾ top right; **?** round button bottom right (How to use, Fonts, Send feedback, Install app, version).
+86. **Menus:** icon left, shortcut right, thin lines between groups, no headings inside, › side menus on hover, full-row black highlight, unavailable items greyed; features not set up stay hidden (and must really be hidden — test it).
+87. **Right panel like Figma:** sections with thin lines and normal-case headings; text controls grouped (Size/Line height, Letter spacing/Width, B·I·U·Aa, alignment, Position, Link).
+88. Style names in the app must never clash with slide style names (".sub" broke the menu once).
 
 ## Part H — Lessons from earlier versions (don't repeat these mistakes)
 - AI answers rarely follow a format exactly: never rely on one format; always have a fallback.

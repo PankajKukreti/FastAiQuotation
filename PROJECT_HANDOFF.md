@@ -1,5 +1,5 @@
 # PROJECT HANDOFF — FastAIQuotation
-**Current version:** v5.9 Done · 18 Dec 2026
+**Current version:** v5.10 Clean · 18 Dec 2026
 **Read first:** RULES.md (rule zero: no code until the owner says "code").
 
 ## What it is
@@ -44,7 +44,7 @@ POST `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateCo
 - Sign-in: Google Identity Services token client, scope `drive.file`. Folders "FastAIQuotation" › "Tool files (ignore)" created on first save (ids cached in `qm_gf_*`). Deck JSON auto-saves 5 s after a change; Google Slides copy (PPT upload converted by Drive) refreshes 60 s after the last change, replacing the previous copy. Deck→Drive file ids in `qm_gmap`. File › My saved decks lists the JSON files, newest first.
 
 ## Exports (v5.9)
-`slideImages()` draws each slide into a picture (SVG foreignObject → canvas, 2.5×, JPEG 0.9) using the page's own CSS and fonts. PDF = jsPDF pages from those pictures; "PowerPoint, exact look" = pptxgenjs slides from the same pictures; "PowerPoint, editable" = the original text-based export (makePptBlob).
+PDF (interactive): `slideImages(null,true,true)` draws each slide WITHOUT its text into a picture (SVG foreignObject → canvas, 2.5×), and `collectText()` records every word's position, font, size, colour and letter spacing plus every link. `makePdfBlob()` puts the picture on the page, writes each word on top as real text with embedded TTF fonts (`src/assets/pdffonts/`, static instances made from the woff2 files; built into index.html as `__PDFFONTS__`), and adds link areas. PowerPoint = the text-based export (makePptBlob).
 
 ## Next steps (future)
 1. Private live link: Cloudflare Pages (connect the GitHub repo, no build command, output folder `/`) + Cloudflare Zero Trust › Access › Application on that domain, policy "Emails: your Gmail" (free up to 50 users). Add a small "New version ready · Reload" message (rule 8).

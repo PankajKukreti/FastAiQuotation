@@ -1,4 +1,4 @@
-# FastAIQuotation · v5.9 Done · 18 Dec 2026
+# FastAIQuotation · v5.10 Clean · 18 Dec 2026
 
 **Turn a client conversation into a polished quotation deck in minutes.**
 Paste slide notes from any AI (ChatGPT, Gemini, Claude) or type them yourself. FastAIQuotation builds the slides in one fixed, premium design, adds up the totals, marks problems in red right on the slides, and exports PDF or PowerPoint. It works offline, never gets stuck, and keeps everything private in your browser.
@@ -44,16 +44,15 @@ Anyone changing this tool, person or AI, follows these. Read RULES.md Part 0 bef
 3. The first time, a sample deck opens. Use **File › Samples** to see the second sample.
 
 ## Install it as an app (one click)
-Open your GitHub link in Chrome or Edge. A black **Install app** button shows at the bottom right. Click it › **Install**. FastAIQuotation gets its own window and a desktop/Start-menu icon, and opens even without internet (after the first visit). The button hides itself once installed.
+Open your GitHub link in Chrome or Edge. Click **?** (bottom right) › **Install app** › **Install**. FastAIQuotation gets its own window and a desktop/Start-menu icon, and opens even without internet (after the first visit). The button hides itself once installed.
 
 ## Saving your work
 - **Always:** everything auto-saves in this browser.
-- **Download** (black button, top right):
-  - **PDF** — downloads straight away, looks exactly like the screen.
-  - **PowerPoint, exact look** — looks exactly like the screen on any computer (text is part of each slide picture). Best for clients.
-  - **PowerPoint, editable** — editable text; needs the free DM fonts installed (Help › Fonts for PowerPoint), otherwise PowerPoint swaps the font.
-  - **Deck file** — open it again later with File › Open deck file. Same as **Save file** (bottom right) or Ctrl+S.
-- **Move a deck** (e.g. from the preview to your website): **Copy deck** (bottom right) › on the other page **Paste deck**.
+- **Download** (black button, top right, or the Download menu):
+  - **PDF (interactive)** — downloads straight away. Real text (select, copy, search), your fonts embedded, Email / Portfolio / Terms links clickable. Looks the same on every computer and phone.
+  - **PowerPoint (.pptx)** — editable text. Install the free fonts once (**? › Fonts for PowerPoint › Download all fonts**), otherwise PowerPoint swaps the font.
+  - **Deck file (.json)** — open it again later with File › Open deck file. Ctrl+S.
+- **Move a deck** (e.g. from the preview to your website): **Edit › Copy deck** › on the other page **Ctrl+V** (or Edit › Paste deck).
 - **Optional, permanent:** **Sign in with Google**. Each person's decks auto-save into **their own** Google Drive, folder **FastAIQuotation**: a Google Slides copy you can search and read anywhere, plus small tool files in "Tool files (ignore)". Reopen any deck from **File › My saved decks**. Log out at the bottom of the File menu.
 
 ## Make a deck (daily use)
@@ -75,7 +74,8 @@ Sign-in stays hidden until this is done. It costs nothing and links nobody's dat
 4. **APIs & Services › OAuth consent screen** (or Google Auth Platform) › **Get started**: app name `FastAIQuotation`, support and contact email = the tool Gmail, Audience **External** › **Create**.
 5. **Audience** › **Publish app** › **Confirm**.
 6. **Clients** (or Credentials) › **Create client** › **Web application** › Authorized JavaScript origins: `https://pankajkukreti.github.io` › **Create**. Copy the **Client ID**.
-7. On GitHub open **config.js** › ✏️ edit › paste the Client ID between the quotes › **Commit changes**. Within 1–2 minutes the **Sign in with Google** button appears.
+7. On GitHub open **config.js** › ✏️ edit › paste the Client ID between the quotes after `googleClientId:` › **Commit changes**.
+   (Optional) Put an email after `feedbackEmail:` to show **? › Send feedback**. Within 1–2 minutes the **Sign in with Google** button appears.
 (Google renames these screens now and then; the labels may differ slightly.)
 
 ## First-time setup (once)
@@ -125,7 +125,8 @@ Give it this repo (or the zip) and say:
 | Path | What it is |
 |---|---|
 | `index.html` | The ready tool (one file, works offline) |
-| `config.js` | The only file you edit by hand: Google Client ID |
+| `config.js` | The only file you edit by hand: Google Client ID, feedback email |
+| `fonts/FastAIQuotation-fonts.zip` | Free fonts for PowerPoint (DM Sans, DM Serif, Inter; Open Font License) |
 | `manifest.json`, `sw.js`, `icons/` | Install button, app icon, offline copy |
 | `src/index.src.html` | The tool's editable code (without the big embedded files) |
 | `src/assets/` | Paper texture, dots, fonts, PowerPoint library |

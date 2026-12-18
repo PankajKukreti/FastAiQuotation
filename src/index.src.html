@@ -20,7 +20,7 @@
 @font-face{font-family:"Inter";src:url(__F_InterI__) format("woff2");font-weight:100 900;font-style:italic}
 </style>
 <style>
-:root{color-scheme:light;--ink:#141414;--g1:#f4f4f4;--g2:#e4e4e4;--g3:#9a9a9a;--g4:#5c5c5c;--hdr:88px;--lw:200px;--rw:270px;--tw:156px;--tz:.2111}
+:root{color-scheme:light;--ink:#141414;--g1:#f4f4f4;--g2:#e4e4e4;--g3:#9a9a9a;--g4:#5c5c5c;--hdr:74px;--lw:200px;--rw:270px;--tw:156px;--tz:.2111}
 @media(max-width:1240px){:root{--lw:166px;--rw:236px;--tw:122px;--tz:.1639}}
 @media(max-width:1060px){:root{--lw:142px;--rw:214px;--tw:98px;--tz:.1306}.mbar{padding-left:0!important}}
 *{box-sizing:border-box;min-width:0}
@@ -44,16 +44,28 @@ button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 <!-- ================= TOP BAR ================= -->
 <style>
-header{height:var(--hdr);background:#fff;border-bottom:1px solid var(--g2);display:flex;flex-direction:column;justify-content:center;padding:0 12px;gap:2px;min-width:0}
+header{height:var(--hdr);background:#fff;border-bottom:1px solid var(--g2);display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:0 14px;min-width:0}
+.hmid{display:flex;flex-direction:column;min-width:0}
 header .row1{display:flex;align-items:center;gap:8px;min-width:0}
-header .row1 button{flex:none;white-space:nowrap}
-.logo{width:30px;height:30px;flex:none}
-.mbar{display:flex;align-items:center;gap:2px;padding-left:34px;min-width:0}
+.hright{display:flex;align-items:center;gap:8px}
+.hright>button,.hright .menuwrap>button{white-space:nowrap}
+.logo{width:40px;height:40px;flex:none}
+.mbar{display:flex;align-items:center;gap:0;margin-left:-1px;min-width:0}
 .mb{border:0;background:none;min-height:28px;padding:0 9px;font-size:13px;border-radius:6px}
 .mb:hover,.mb.open{background:var(--g1);color:var(--ink)}
 .ddr{left:auto!important;right:0}
 .msep{width:1px;height:18px;background:var(--g2);margin:0 6px}
-.dd .k{float:right;color:#9a9a9a;font-size:11px;margin-left:16px}
+.dd .k{margin-left:auto;padding-left:18px;color:#9a9a9a;font-size:11px}
+.dd button:not([hidden]),.ddsub button:not([hidden]){display:flex!important;align-items:center;gap:10px;min-height:30px;white-space:nowrap;font:inherit;font-size:13px}
+.dd button:hover:not(:disabled),.ddsub button:hover:not(:disabled),.msub:hover>.subb{background:#141414!important;color:#fff!important}
+.dd button:hover .k,.msub:hover>.subb .k{color:#cfcfcf}
+.dd button:disabled{color:#b8b8b8;cursor:default;background:none}
+.mi{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.msub{position:relative}
+.ddsub{display:none;position:absolute;left:100%;top:-6px;margin-left:2px;min-width:240px;max-width:340px;background:#fff;border:1px solid var(--g2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;z-index:41}
+.ddsub button{width:100%;text-align:left;border:0;border-radius:6px;overflow:hidden;text-overflow:ellipsis}
+.msub:hover>.ddsub,.msub:focus-within>.ddsub{display:block}
+.ddsub p{margin:6px 10px;font-size:12px}
 #fileName{font:15px "DM Serif Text",Georgia,serif;border-color:transparent;padding:5px 8px;width:300px;min-width:90px;flex:0 1 300px}
 #fileName:hover,#fileName:focus{border-color:var(--g2)}
 #saveState{font-size:12px;color:var(--g4);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -66,81 +78,76 @@ header .row1 button{flex:none;white-space:nowrap}
 .dd hr{border:0;border-top:1px solid var(--g2);margin:6px 0}
 </style>
 <header>
- <div class="row1">
-  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0d0d0d"/><circle cx="22.5" cy="37" r="7.2" fill="#fff"/><path d="M16.3 37c-.6-10 5-15.6 12.3-17.4" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/><circle cx="41.5" cy="37" r="7.2" fill="#fff"/><path d="M35.3 37c-.6-10 5-15.6 12.3-17.4" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/></svg>
-  <input id="fileName" aria-label="File name" title="File name: used for downloads">
-  <span id="saveState"></span>
-  <button id="chkBtn" class="chkbtn" hidden title="Go to the next red mark"></button>
+ <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0d0d0d"/><circle cx="22.5" cy="37" r="7.2" fill="#fff"/><path d="M16.3 37c-.6-10 5-15.6 12.3-17.4" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/><circle cx="41.5" cy="37" r="7.2" fill="#fff"/><path d="M35.3 37c-.6-10 5-15.6 12.3-17.4" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/></svg>
+ <div class="hmid">
+  <div class="row1">
+   <input id="fileName" aria-label="File name" title="File name: used for downloads">
+   <span id="saveState"></span>
+   <button id="chkBtn" class="chkbtn" hidden title="Go to the next red mark"></button>
+  </div>
+  <nav class="mbar" aria-label="Menu">
+   <div class="menuwrap"><button class="mb" data-dd="fileMenu">File</button>
+    <div class="dd" id="fileMenu" hidden>
+      <button data-m="new"><i data-i="new"></i>New deck…</button>
+      <button data-m="open"><i data-i="open"></i>Open deck file…<span class="k">Ctrl+O</span></button>
+      <div class="msub"><button class="subb"><i data-i="recent"></i>Open recent<span class="k">›</span></button><div class="ddsub" id="recentList"></div></div>
+      <div class="msub"><button class="subb"><i data-i="samples"></i>Samples<span class="k">›</span></button><div class="ddsub" id="sampleList"></div></div>
+      <button data-m="drive" id="mDrive" hidden><i data-i="drive"></i>My saved decks (Google Drive)…</button>
+      <hr>
+      <button data-m="dup"><i data-i="copy"></i>Make a copy…</button>
+      <button data-m="sender"><i data-i="user"></i>Your details…</button>
+      <button data-m="ai"><i data-i="spark"></i>Smart clean-up (Gemini)…</button>
+      <hr id="hrLogout" hidden>
+      <button data-m="logout" id="mLogout" hidden><i data-i="logout"></i>Log out of Google</button>
+    </div></div>
+   <div class="menuwrap"><button class="mb" data-dd="editMenu">Edit</button>
+    <div class="dd" id="editMenu" hidden>
+      <button data-m="undo" id="mUndo"><i data-i="undo"></i>Undo<span class="k">Ctrl+Z</span></button>
+      <button data-m="redo" id="mRedo"><i data-i="redo"></i>Redo<span class="k">Ctrl+Y</span></button>
+      <hr>
+      <button data-m="copydeck"><i data-i="copy"></i>Copy deck</button>
+      <button data-m="paste"><i data-i="paste"></i>Paste deck<span class="k">Ctrl+V</span></button>
+      <hr>
+      <button data-m="find"><i data-i="search"></i>Find and replace…</button>
+    </div></div>
+   <div class="menuwrap"><button class="mb" data-dd="insMenu">Insert</button>
+    <div class="dd" id="insMenu" hidden>
+      <button data-m="newslide" id="mNewSlide"><i data-i="plus"></i>New slide…</button>
+      <button data-m="block"><i data-i="text"></i>Text, list, table or photo…</button>
+    </div></div>
+   <div class="menuwrap"><button class="mb" data-dd="slideMenu">Slide</button>
+    <div class="dd" id="slideMenu" hidden>
+      <button data-m="sdup" id="mDup"><i data-i="copy"></i>Duplicate slide<span class="k">Ctrl+D</span></button>
+      <button data-m="sup" id="mUp"><i data-i="up"></i>Move up</button>
+      <button data-m="sdown" id="mDown"><i data-i="down"></i>Move down</button>
+      <button data-m="slib"><i data-i="bookmark"></i>Save to my slides</button>
+      <button data-m="numbers" id="numBtn"><i data-i="hash"></i>Slide numbers: On</button>
+      <hr>
+      <button data-m="sdel" id="mDel"><i data-i="trash"></i>Delete slide</button>
+    </div></div>
+   <div class="menuwrap"><button class="mb" data-dd="dlMenu">Download</button>
+    <div class="dd" id="dlMenu" hidden>
+      <button data-m="pdf"><i data-i="file"></i>PDF (interactive)</button>
+      <button data-m="ppt"><i data-i="slides"></i>PowerPoint (.pptx)</button>
+      <button data-m="json"><i data-i="code"></i>Deck file (.json)<span class="k">Ctrl+S</span></button>
+    </div></div>
+   <span class="msep"></span>
+   <button class="ic" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+   <button class="ic" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+  </nav>
+ </div>
+ <div class="hright">
   <button id="clBtn" title="What to collect and what to check before sending">Checklist</button>
   <button id="gBtn" hidden title="Save your decks in your own Google Drive">Sign in with Google</button>
   <button id="importBtn" class="main">New deck</button>
   <div class="menuwrap"><button id="dlTop" data-dd="dlMenu2">Download ▾</button>
     <div class="dd ddr" id="dlMenu2" hidden>
-      <button data-m="pdf">PDF (.pdf)</button>
-      <button data-m="pptimg">PowerPoint, exact look (.pptx)</button>
-      <button data-m="ppt">PowerPoint, editable (.pptx)</button>
-      <button data-m="json">Deck file (.json)</button>
+      <button data-m="pdf"><i data-i="file"></i>PDF (interactive)</button>
+      <button data-m="ppt"><i data-i="slides"></i>PowerPoint (.pptx)</button>
+      <button data-m="json"><i data-i="code"></i>Deck file (.json)<span class="k">Ctrl+S</span></button>
     </div></div>
  </div>
- <nav class="mbar" aria-label="Menu">
-  <div class="menuwrap"><button class="mb" data-dd="fileMenu">File</button>
-    <div class="dd" id="fileMenu" hidden>
-      <button data-m="new">New deck…</button>
-      <button data-m="open">Open deck file…</button>
-      <button data-m="drive" id="mDrive" hidden>My saved decks (Google Drive)…</button>
-      <h4>Open recent</h4><div id="recentList"></div>
-      <h4>Samples</h4><div id="sampleList"></div>
-      <hr>
-      <button data-m="dup">Make a copy…</button>
-      <button data-m="sender">Your details…</button>
-      <button data-m="ai">Smart clean-up (Gemini)…</button>
-      <hr>
-      <button data-m="logout" id="mLogout" hidden>Log out of Google</button>
-      <div class="ver" id="verLine">FastAIQuotation v5.9 Done · 18 Dec 2026</div>
-    </div></div>
-  <div class="menuwrap"><button class="mb" data-dd="editMenu">Edit</button>
-    <div class="dd" id="editMenu" hidden>
-      <button data-m="undo">Undo <span class="k">Ctrl+Z</span></button>
-      <button data-m="redo">Redo <span class="k">Ctrl+Y</span></button>
-      <hr>
-      <button data-m="copydeck">Copy deck</button>
-      <button data-m="paste">Paste deck <span class="k">Ctrl+V</span></button>
-      <hr>
-      <button data-m="find">Find and replace…</button>
-    </div></div>
-  <div class="menuwrap"><button class="mb" data-dd="insMenu">Insert</button>
-    <div class="dd" id="insMenu" hidden>
-      <button data-m="newslide">New slide…</button>
-      <button data-m="block">Text, list, table or photo…</button>
-    </div></div>
-  <div class="menuwrap"><button class="mb" data-dd="slideMenu">Slide</button>
-    <div class="dd" id="slideMenu" hidden>
-      <button data-m="sdup">Duplicate slide <span class="k">Ctrl+D</span></button>
-      <button data-m="sup">Move up</button>
-      <button data-m="sdown">Move down</button>
-      <button data-m="slib">Save to my slides</button>
-      <button data-m="numbers" id="numBtn">Slide numbers: On</button>
-      <hr>
-      <button data-m="sdel">Delete slide</button>
-    </div></div>
-  <div class="menuwrap"><button class="mb" data-dd="dlMenu">Download</button>
-    <div class="dd" id="dlMenu" hidden>
-      <button data-m="pdf">PDF (.pdf)</button>
-      <button data-m="pptimg">PowerPoint, exact look (.pptx)</button>
-      <button data-m="ppt">PowerPoint, editable (.pptx)</button>
-      <button data-m="json">Deck file (.json) <span class="k">Ctrl+S</span></button>
-    </div></div>
-  <div class="menuwrap"><button class="mb" data-dd="helpMenu">Help</button>
-    <div class="dd" id="helpMenu" hidden>
-      <button data-m="cl">Checklist</button>
-      <button data-m="how">How to use</button>
-      <button data-m="fonts">Fonts for PowerPoint</button>
-    </div></div>
-  <span class="msep"></span>
-  <button class="ic" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
-  <button class="ic" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
-  <span hidden><input type="file" id="fileIn" accept=".json,.txt" hidden><input type="file" id="imgIn" accept="image/*" hidden><button id="jsonBtn"></button><button id="pptBtn">Export PPT</button><button id="pdfBtn">Export PDF</button></span>
- </nav>
+ <span hidden><input type="file" id="fileIn" accept=".json,.txt" hidden><input type="file" id="imgIn" accept="image/*" hidden><button id="jsonBtn"></button><button id="pptBtn">Export PPT</button><button id="pdfBtn">Export PDF</button></span>
 </header>
 
 <!-- ================= 3 COLUMNS ================= -->
@@ -150,7 +157,22 @@ header .row1 button{flex:none;white-space:nowrap}
 .left{border-right:1px solid var(--g2);padding:10px}
 .right{border-left:1px solid var(--g2);padding:14px}
 .center{overflow-y:auto;overflow-x:hidden;padding:34px 24px 90px;position:relative}
-.side h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--g4);margin:0 0 8px;font-weight:700}
+.side h3{font-size:13px;color:var(--ink);margin:0 0 8px;font-weight:700}
+#laySec,#blockBox,#propText{border-top:1px solid var(--g2);margin:14px -14px 0;padding:14px 14px 0}
+.phd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.phd h3{margin:0 0 10px}
+.psec+.psec{border-top:1px solid var(--g2);margin:14px -14px 0;padding:14px 14px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px}
+.fl{display:flex;flex-direction:column;gap:4px;min-width:0}.fl>span{font-size:11px;color:var(--g4)}
+.stp{display:flex;align-items:center;border:1px solid var(--g2);border-radius:6px;height:30px;overflow:hidden}
+.stp button{border:0;border-radius:0;min-height:28px;height:28px;padding:0 8px;background:none}
+.stp button:hover{background:var(--g1)}
+.stp .val{flex:1;min-width:0;font-size:12px}
+.seg{display:flex;border:1px solid var(--g2);border-radius:6px;overflow:hidden;margin-top:10px}
+.seg button{flex:1;border:0;border-radius:0;min-height:30px;height:30px;padding:0;background:none}
+.seg button+button{border-left:1px solid var(--g2)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;vertical-align:middle}
+#link{width:100%;height:30px;padding:0 8px;box-sizing:border-box}
 .newwrap{position:relative;margin-bottom:12px}
 .newwrap>button{width:100%}
 .why{font-size:11px;color:var(--g4);margin:4px 0 0}
@@ -207,19 +229,28 @@ header .row1 button{flex:none;white-space:nowrap}
 
     <div id="blockBox" class="grp2" hidden><h3 id="bbName">Block</h3><div class="r" id="blockBtns"></div></div>
 
-    <div id="propText" hidden class="grp2">
-      <h3 id="ptName">Text</h3>
-      <p class="muted" id="ptCount"></p>
-      <div class="r"><label>Size</label><button class="ic" data-act="size-">−</button><span class="val" id="vSize"></span><button class="ic" data-act="size+">+</button></div>
-      <div class="r"><label>Style</label><button class="ic" data-act="bold" title="Bold. Select words first to bold only them."><b>B</b></button><button class="ic" data-act="italic"><i>I</i></button><button class="ic" data-act="underline"><u>U</u></button><button class="ic" data-act="caps" title="All caps">Aa</button></div>
-      <div class="r"><label>Align</label><button class="ic" data-act="al-left" title="Left">⇤</button><button class="ic" data-act="al-center" title="Centre">↔</button><button class="ic" data-act="al-right" title="Right">⇥</button></div>
-      <div class="r"><label>Position</label><button class="ic" data-act="dy-" title="Up (Alt+↑)">↑</button><span class="val" id="vDy"></span><button class="ic" data-act="dy+" title="Down (Alt+↓)">↓</button></div>
-      <div class="r"><label>Spacing</label><button class="ic" data-act="ls-">−</button><span class="val" id="vLs"></span><button class="ic" data-act="ls+">+</button></div>
-      <div class="r"><label>Line height</label><button class="ic" data-act="lh-">−</button><span class="val" id="vLh"></span><button class="ic" data-act="lh+">+</button></div>
-      <div class="r"><label>Width</label><span class="val" id="vW"></span><button data-act="w-auto">Auto</button></div>
-      <div class="r" id="linkRow"><label>Link</label></div>
-      <input id="link" placeholder="https://… , mailto:… or tel:…" aria-label="Link">
-      <div class="r" style="margin-top:10px"><button data-act="reset">Reset style</button><button data-act="clear">Delete text</button></div>
+    <div id="propText" hidden>
+      <div class="psec">
+        <div class="phd"><h3 id="ptName">Text</h3><span class="muted" id="ptCount"></span></div>
+        <div class="g2">
+          <div class="fl"><span>Size</span><div class="stp"><button data-act="size-" aria-label="Smaller">−</button><span class="val" id="vSize"></span><button data-act="size+" aria-label="Bigger">+</button></div></div>
+          <div class="fl"><span>Line height</span><div class="stp"><button data-act="lh-" aria-label="Less">−</button><span class="val" id="vLh"></span><button data-act="lh+" aria-label="More">+</button></div></div>
+          <div class="fl"><span>Letter spacing</span><div class="stp"><button data-act="ls-" aria-label="Less">−</button><span class="val" id="vLs"></span><button data-act="ls+" aria-label="More">+</button></div></div>
+          <div class="fl"><span>Width</span><div class="stp"><span class="val" id="vW"></span><button data-act="w-auto" title="Back to automatic width">Auto</button></div></div>
+        </div>
+        <div class="seg"><button data-act="bold" title="Bold. Select words first to bold only them."><b>B</b></button><button data-act="italic" title="Italic"><i>I</i></button><button data-act="underline" title="Underline"><u>U</u></button><button data-act="caps" title="All caps">Aa</button></div>
+        <div class="seg"><button data-act="al-left" title="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button><button data-act="al-center" title="Align centre"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button><button data-act="al-right" title="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button></div>
+      </div>
+      <div class="psec">
+        <div class="phd"><h3>Position</h3></div>
+        <div class="g2"><div class="fl"><span>Move up / down</span><div class="stp"><button data-act="dy-" title="Up (Alt+↑)">↑</button><span class="val" id="vDy"></span><button data-act="dy+" title="Down (Alt+↓)">↓</button></div></div>
+        <div class="fl"><span>&nbsp;</span><button data-act="reset">Reset style</button></div></div>
+      </div>
+      <div class="psec" id="linkRow">
+        <div class="phd"><h3>Link</h3></div>
+        <input id="link" placeholder="Add URL, email or phone" aria-label="Link">
+      </div>
+      <div class="psec"><button data-act="clear">Delete text</button></div>
     </div>
   </aside>
 </div>
@@ -265,13 +296,13 @@ header .row1 button{flex:none;white-space:nowrap}
 #clList label:hover{background:#f6f6f6}
 #clList input{margin-top:2px;width:16px;height:16px;flex:none}
 #clList .q{color:var(--g4)}
-#deckBox{position:fixed;right:0;bottom:0;width:var(--rw);box-sizing:border-box;background:#fff;border-top:1px solid var(--g2);border-left:1px solid var(--g2);padding:12px 14px 14px;z-index:30;display:flex;flex-direction:column;gap:8px}
-#deckBox h3{margin:0}
-#deckBox .r{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}#deckBox .r button{padding:0 6px;white-space:nowrap}
-#instBtn{width:100%}
-.right{padding-bottom:150px!important}
+.helpwrap{position:fixed;right:16px;bottom:16px;z-index:35}
+#helpBtn{width:36px;height:36px;min-height:36px;border-radius:50%;padding:0;font-weight:700;font-size:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ddup{top:auto!important;bottom:calc(100% + 8px);left:auto!important;right:0;min-width:230px}
+.right{padding-bottom:70px!important}
 .how{padding-left:20px;line-height:1.7;font-size:14px}
-#instBtn[hidden],#srcWarn[hidden]{display:none!important}
+.btnlink{display:inline-block;background:#141414;color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:700}
+#srcWarn[hidden]{display:none!important}
 #srcWarn{position:fixed;left:0;right:0;top:0;z-index:999;background:#c62828;color:#fff;padding:12px 20px;font-size:14px;text-align:center}
 #drvList button{display:flex;justify-content:space-between;width:100%;text-align:left;margin:0 0 6px;gap:12px}
 #drvList button span:last-child{color:var(--g4);font-weight:400;flex:none}
@@ -310,14 +341,21 @@ header .row1 button{flex:none;white-space:nowrap}
     <div class="r"><button id="clReset">Untick all</button><button id="clDone" class="main">Done</button></div>
   </div>
 </div>
-<div id="deckBox"><h3>This deck</h3><div class="r"><button id="copyDeckBtn" title="Copy the whole deck to move it">Copy deck</button><button id="pasteDeckBtn" title="Open a copied deck (Ctrl+V)">Paste deck</button><button id="saveFileBtn" title="Download a deck file you can open later (Ctrl+S)">Save file</button></div>
-<button id="instBtn" hidden title="Install FastAIQuotation as an app on this computer">Install app</button></div>
+<div class="menuwrap helpwrap"><button id="helpBtn" data-dd="helpMenu" aria-label="Help" title="Help">?</button>
+  <div class="dd ddup" id="helpMenu" hidden>
+    <button data-m="how"><i data-i="help"></i>How to use</button>
+    <button data-m="fonts"><i data-i="type"></i>Fonts for PowerPoint</button>
+    <button data-m="feedback" id="mFeedback" hidden><i data-i="mail"></i>Send feedback</button>
+    <button data-m="install" id="mInstall" hidden><i data-i="install"></i>Install app</button>
+    <hr>
+    <div class="ver" id="verLine">FastAIQuotation v5.10 Clean · 18 Dec 2026</div>
+  </div></div>
 <div class="modal" id="fontModal" hidden><div class="card" style="width:min(520px,100%)"><button class="xbtn" data-close="fontModal" aria-label="Close" title="Close (Esc)">×</button><h2>Fonts for PowerPoint</h2>
-<p>PowerPoint can't carry fonts inside a file. For <b>PowerPoint, editable</b> to look right, install these free fonts once on each computer that opens it:</p>
+<p>PowerPoint can't carry fonts inside a file. Install these free fonts once on each computer that opens your PowerPoint:</p>
 <ol class="how"><li><a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">DM Sans</a></li><li><a href="https://fonts.google.com/specimen/DM+Serif+Display" target="_blank" rel="noopener">DM Serif Display</a></li><li><a href="https://fonts.google.com/specimen/DM+Serif+Text" target="_blank" rel="noopener">DM Serif Text</a></li><li><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Inter</a></li></ol>
-<p class="muted">On each page: <b>Get font › Download all</b> › open the zip › right-click the font files › <b>Install</b>. For clients, send <b>PDF</b> or <b>PowerPoint, exact look</b>: they look right everywhere.</p></div></div>
+<p><a class="btnlink" href="fonts/FastAIQuotation-fonts.zip" download>Download all fonts (.zip)</a></p><p class="muted">Open the zip › select all the font files › right-click › <b>Install</b>. Then reopen PowerPoint. For clients, the <b>PDF</b> always looks right: its fonts are inside it.</p></div></div>
 <div class="modal" id="howModal" hidden><div class="card" style="width:min(520px,100%)"><button class="xbtn" data-close="howModal" aria-label="Close" title="Close (Esc)">×</button><h2>How to use</h2>
-<ol class="how"><li><b>New deck</b> › copy the prompt into any AI › paste its answer › <b>Create slides</b>.</li><li>Click any text on a slide to change it. Red marks show what to check.</li><li><b>Checklist</b> before sending.</li><li><b>Download</b> › PDF, PowerPoint or Deck file.</li><li>Move a deck: <b>Copy deck</b> here, <b>Paste deck</b> there.</li></ol>
+<ol class="how"><li><b>New deck</b> › copy the prompt into any AI › paste its answer › <b>Create slides</b>.</li><li>Click any text on a slide to change it. Red marks show what to check.</li><li><b>Checklist</b> before sending.</li><li><b>Download</b> › PDF (interactive), PowerPoint or Deck file.</li><li>Move a deck: <b>Edit › Copy deck</b> here, <b>Edit › Paste deck</b> (or Ctrl+V) there.</li></ol>
 <p class="muted">Your work saves itself in this browser. Sign in with Google to keep it in your own Drive.</p></div></div>
 <div id="srcWarn" hidden>This is the source file. Open <b>index.html</b> instead (fonts and export are missing here).</div>
 <div class="modal" id="drvModal" hidden>
@@ -486,7 +524,7 @@ header .row1 button{flex:none;white-space:nowrap}
 @page{size:720px 405px;margin:0}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff;min-width:0}
-  header,.side,.modal,#toast,.tag,.warn,#hdl,.ckbar,#deckBox,#instBtn,#srcWarn{display:none!important}
+  header,.side,.modal,#toast,.tag,.warn,#hdl,.ckbar,.helpwrap,#srcWarn{display:none!important}
   #deck .ed.chk{outline:none!important}
   .app{display:block;height:auto}.center{overflow:visible;padding:0}
   .deck{display:block;gap:0}
@@ -837,11 +875,11 @@ function showProps(){
   const st=(owner(sel.si,sel.o).st||{})[sel.k]||{};
   $("ptName").textContent=sels.length>1?sels.length+" texts selected":niceName();
   $("vSize").textContent=String(st.size||+el.dataset.base);$("vLs").textContent=st.ls!=null?String(st.ls):"Auto";
-  $("vLh").textContent=st.lh?String(st.lh):"Auto";$("vW").textContent=st.w?String(Math.round(st.w)):"Auto";$("vDy").textContent=String(st.dy||0);
+  $("vLh").textContent=st.lh?String(st.lh):"Auto";$("vW").textContent=st.w?String(Math.round(st.w)):"Auto";document.querySelector('[data-act="w-auto"]').hidden=!st.w;$("vDy").textContent=String(st.dy||0);
   document.querySelectorAll("#propText [data-act]").forEach(b=>{const a=b.dataset.act;
     b.classList.toggle("on",(a==="caps"&&!!st.caps)||(a==="italic"&&!!st.italic)||(a==="underline"&&!!st.underline)||(a==="bold"&&!!st.bold)||(a==="al-"+st.align));});
   const own=owner(sel.si,sel.o);const lv=sel.o[0]==="c"&&sel.k==="text"?own.link||"":(st.link||"");
-  $("link").hidden=$("linkRow").hidden=sels.length>1;$("link").value=lv;
+  $("linkRow").hidden=sels.length>1;$("link").value=lv;
   showCount();
 }
 function niceName(){const o=sel.o;if(o==="s")return({label:"Small heading",heading:"Large heading",title:"Title",prepared_for:"Client",pf_label:"Prepared for",sender:"Sender name",date:"Date",note:"Note"})[sel.k]||"Text";
@@ -938,9 +976,9 @@ $("gallery").onclick=async e=>{const x=e.target.closest("[data-myx]");if(x){e.st
   const b=e.target.closest("[data-t],[data-my]");if(!b||data.slides.length>=MAXS)return;
   const s=b.dataset.t!=null?clone(TEMPLATES()[+b.dataset.t][1]):clone(lib[+b.dataset.my].slide);
   data.slides.splice(cur+1,0,s);$("gallery").hidden=true;cur++;clearSel();render();setCur(cur,true);};
-const closeMenus=()=>{document.querySelectorAll("header .dd").forEach(d=>d.hidden=true);document.querySelectorAll("[data-dd].open").forEach(b=>b.classList.remove("open"));};
+const closeMenus=()=>{document.querySelectorAll(".dd").forEach(d=>d.hidden=true);document.querySelectorAll("[data-dd].open").forEach(b=>b.classList.remove("open"));};
 document.addEventListener("click",e=>{if(!e.target.closest(".newwrap"))$("gallery").hidden=true;if(!e.target.closest(".menuwrap"))closeMenus();});
-document.querySelectorAll("[data-dd]").forEach(b=>{b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=!d.hidden;closeMenus();if(!was){d.hidden=false;b.classList.add("open");if(b.dataset.dd==="fileMenu")drawFileMenu();}};
+document.querySelectorAll("[data-dd]").forEach(b=>{b.onclick=e=>{e.stopPropagation();const d=$(b.dataset.dd),was=!d.hidden;closeMenus();if(!was){menuState();d.hidden=false;b.classList.add("open");if(b.dataset.dd==="fileMenu"||b.dataset.dd==="helpMenu")drawFileMenu();}};
   if(b.classList.contains("mb"))b.onmouseenter=()=>{if(document.querySelector(".mb.open")&&!b.classList.contains("open"))b.click();};});
 $("libBtn").onclick=async()=>{const s=data.slides[cur];const n=await ask("Save to my slides","Name for this slide in your library:",plain(s.heading||s.title||s.label||TYPENAME[s.type]));
   if(!n)return;lib.unshift({name:n,slide:clone(s)});if(saveLib())toast("Saved to My slides. Find it under + New slide.");};
@@ -980,7 +1018,7 @@ function save(){try{gQueue();}catch(e){}const j=JSON.stringify(data);
       if(e)throw e;}
     localStorage.setItem("qm_recent",JSON.stringify(r));localStorage.setItem("qm_cur",data.id);saveOk=true;
     $("saveState").className="";$("saveState").textContent="Saved ✓ on this laptop · "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
-  catch(e){saveOk=false;$("saveState").className="bad";$("saveState").textContent="Not saved here: click Save file (bottom right)";}}
+  catch(e){saveOk=false;$("saveState").className="bad";$("saveState").textContent="Not saved here: Download › Deck file";}}
 function updUndo(){$("undoBtn").disabled=!hist.length;$("redoBtn").disabled=!fut.length;}
 function undo(){if(!hist.length)return;fut.push(lastJ);lastJ=hist.pop();data=JSON.parse(lastJ);clearSel();cur=Math.min(cur,data.slides.length-1);render();}
 function redo(){if(!fut.length)return;hist.push(lastJ);lastJ=fut.pop();data=JSON.parse(lastJ);clearSel();cur=Math.min(cur,data.slides.length-1);render();}
@@ -995,10 +1033,10 @@ addEventListener("beforeunload",e=>{flush();if(!saveOk){e.preventDefault();e.ret
 const fname=()=>(data.name||"Quote").replace(/[\\/:*?"<>|#&']+/g,"").replace(/\s+/g," ").trim()||"Quote";
 function download(blob,name){try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Downloaded "+name);}
   catch(e){toast("Downloads are blocked here. Open your downloaded FastAIQuotation file.");}}
-function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.9 Done · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
+function drawFileMenu(){const bk=backupNote();$("verLine").textContent="FastAIQuotation v5.10 Clean · 18 Dec 2026 · Last backup: "+(bk.t?(bk.days===0?"today":bk.days+" day"+(bk.days>1?"s":"")+" ago"):"never");$("numBtn").textContent="Slide numbers: "+(data.numbers===false?"Off":"On");const r=recent().filter(x=>x.id!==data.id);
   $("recentList").innerHTML=r.length?r.map(x=>`<button data-rec="${esc(x.id)}">${esc(x.name)} <span style="color:#9a9a9a">· ${new Date(x.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></button>`).join(""):`<p class="muted" style="padding:0 10px">Your last 10 decks appear here.</p>`;
   $("sampleList").innerHTML=Object.keys(SAMPLES).map(k=>`<button data-sam="${esc(k)}">${esc(k)}</button>`).join("");}
-const menuClick=async e=>{const b=e.target.closest("button");if(!b)return;closeMenus();
+const menuClick=async e=>{const b=e.target.closest("button");if(!b||b.disabled||b.classList.contains("subb"))return;closeMenus();
   if(b.dataset.rec){try{const d=JSON.parse(localStorage.getItem("qm_d_"+b.dataset.rec));if(!d)throw 0;load(d,true);toast("Opened "+d.name);}catch(err){toast("That deck could not be opened.");}return;}
   if(b.dataset.sam){load(SAMPLES[b.dataset.sam]());toast("Sample opened.");return;}
   const m=b.dataset.m;
@@ -1021,8 +1059,12 @@ const menuClick=async e=>{const b=e.target.closest("button");if(!b)return;closeM
   if(m==="sdup")$("dupBtn").click();if(m==="sup")$("upBtn").click();if(m==="sdown")$("downBtn").click();if(m==="slib")$("libBtn").click();if(m==="sdel")$("delBtn").click();
   if(m==="pdf")$("pdfBtn").click();if(m==="ppt")$("pptBtn").click();if(m==="json")$("jsonBtn").click();
   if(m==="cl")$("clBtn").click();if(m==="how")$("howModal").hidden=false;if(m==="fonts")$("fontModal").hidden=false;
-  if(m==="pptimg")exportPptImg();};
-document.querySelectorAll("header .dd").forEach(d=>d.onclick=menuClick);
+  if(m==="install")doInstall();
+  if(m==="feedback"){const em=String((window.FQ_CONFIG&&window.FQ_CONFIG.feedbackEmail)||"").trim();if(em)location.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent("FastAIQuotation feedback ("+$("verLine").textContent.split(" · ")[0]+")");}};
+document.querySelectorAll(".dd").forEach(d=>d.onclick=menuClick);
+const ICONS={new:"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6",open:"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",recent:"M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18",samples:"M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z",copy:"M8 8h11v11H8zM16 8V5H5v11h3",user:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0",spark:"M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",logout:"M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",undo:"M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",redo:"M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3",paste:"M9 4h6v3H9zM9 5H6v16h12V5h-3",search:"M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM21 21l-5-5",plus:"M4 4h16v16H4zM12 8v8M8 12h8",text:"M5 6h14M12 6v13M9 19h6",up:"M12 19V5M6 11l6-6 6 6",down:"M12 5v14M6 13l6 6 6-6",bookmark:"M7 4h10v16l-5-4-5 4z",hash:"M5 9h14M5 15h14M10 4L8 20M16 4l-2 16",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",file:"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4",slides:"M3 5h18v11H3zM8 20h8M12 16v4",code:"M9 8l-4 4 4 4M15 8l4 4-4 4",help:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01",type:"M5 7V5h14v2M12 5v14M9 19h6",mail:"M3 6h18v12H3zM3 7l9 6 9-6",install:"M12 4v11M7 10l5 5 5-5M5 20h14",drive:"M7 4h10l5 9-3 6H5l-3-6z"};
+document.querySelectorAll("i[data-i]").forEach(x=>{const d=ICONS[x.dataset.i];if(d)x.outerHTML=`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;});
+function menuState(){try{$("mUp").disabled=cur<1;$("mDown").disabled=cur>=data.slides.length-1;$("mDel").disabled=data.slides.length<=1;$("mDup").disabled=data.slides.length>=MAXS;$("mNewSlide").disabled=data.slides.length>=MAXS;$("mUndo").disabled=!hist.length;$("mRedo").disabled=!fut.length;}catch(e){}}
 async function importDeckText(t){t=String(t||"").trim();if(!t){toast("Nothing copied yet. Click Copy deck first.");return;}
   let d=null;try{const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(j&&Array.isArray(j.slides)&&j.slides.length)d=j;}catch(e){}
   if(!d){$("importBtn").click();$("imAnswer").value=t;try{localStorage.setItem("qm_paste",t);}catch(e){}toast("These look like notes. Click Create slides.");return;}
@@ -1030,11 +1072,10 @@ async function importDeckText(t){t=String(t||"").trim();if(!t){toast("Nothing co
 async function pasteDeck(){let t="";try{t=await navigator.clipboard.readText();}catch(e){toast("Press Ctrl+V to paste the deck.");return;}importDeckText(t);}
 document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&(a.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;if(document.querySelector(".modal:not([hidden])"))return;
   const t=e.clipboardData&&e.clipboardData.getData("text");if(t&&/"slides"\s*:/.test(t)){e.preventDefault();importDeckText(t);}});
-$("copyDeckBtn").onclick=()=>copyDeck();$("pasteDeckBtn").onclick=()=>pasteDeck();
 async function copyDeck(){const d=clone(data);d.qmCopy=1;const t=JSON.stringify(d);let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
   if(!ok){try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e){}}
-  toast(ok?"Deck copied. On the other page click Paste deck.":"Couldn't copy here. Use Download › Deck file instead.");}
+  toast(ok?"Deck copied. On the other page: Edit › Paste deck (or Ctrl+V).":"Couldn't copy here. Use Download › Deck file instead.");}
 const saveFile=()=>{download(new Blob([JSON.stringify(data)],{type:"application/json"}),fname()+".json");try{localStorage.setItem("qm_backup",String(Date.now()));}catch(e){}};
 function backupNote(){let t=0;try{t=+localStorage.getItem("qm_backup")||0;}catch(e){}const days=t?Math.floor((Date.now()-t)/864e5):null;return{t,days,due:!t||days>=7};}
 $("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{load(JSON.parse(await f.text()));toast("Opened "+f.name);}catch(err){toast("Could not open this file: "+err.message);}};
@@ -1399,16 +1440,17 @@ $("jsonBtn").onclick=()=>{if(inPreview){toast(previewMsg);return;}saveFile();toa
 const onWeb=/^https?:$/.test(location.protocol)&&!inPreview;
 let instEvt=null;
 if(onWeb&&"serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(!onWeb)return;instEvt=e;$("instBtn").hidden=false;});
-window.addEventListener("appinstalled",()=>{instEvt=null;$("instBtn").hidden=true;toast("Installed. Open FastAIQuotation from your desktop or Start menu.");});
-$("instBtn").onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice;}catch(e){}instEvt=null;$("instBtn").hidden=true;};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(!onWeb)return;instEvt=e;$("mInstall").hidden=false;});
+window.addEventListener("appinstalled",()=>{instEvt=null;$("mInstall").hidden=true;toast("Installed. Open FastAIQuotation from your desktop or Start menu.");});
+const doInstall=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice;}catch(e){}instEvt=null;$("mInstall").hidden=true;};
 /* ---- Google Drive (each user's own Drive). Switched on only when GOOGLE_CLIENT_ID is filled in. ---- */
+try{if(String((window.FQ_CONFIG&&window.FQ_CONFIG.feedbackEmail)||"").includes("@"))$("mFeedback").hidden=false;}catch(e){}
 const GOOGLE_CLIENT_ID=String((window.FQ_CONFIG&&window.FQ_CONFIG.googleClientId)||"").trim();   /* set in config.js */
 const G_SCOPE="https://www.googleapis.com/auth/drive.file",G_API="https://www.googleapis.com/drive/v3/files",G_UP="https://www.googleapis.com/upload/drive/v3/files";
 let gTok=null,gTokExp=0,gClient=null,gSyncT=null,gSlidesT=null,gBusy=false;
 const gMap=()=>{try{return JSON.parse(localStorage.getItem("qm_gmap")||"{}");}catch(e){return {};}};
 const gMapSet=m=>{try{localStorage.setItem("qm_gmap",JSON.stringify(m));}catch(e){}};
-function gShow(){const on=!!gTok;$("gBtn").textContent=on?"Saving to Drive ✓":"Sign in with Google";$("gBtn").classList.toggle("on",on);$("mDrive").hidden=!on;$("mLogout").hidden=!on;}
+function gShow(){const on=!!gTok;$("hrLogout").hidden=!on;$("gBtn").textContent=on?"Saving to Drive ✓":"Sign in with Google";$("gBtn").classList.toggle("on",on);$("mDrive").hidden=!on;$("mLogout").hidden=!on;}
 if(GOOGLE_CLIENT_ID&&onWeb){$("gBtn").hidden=false;const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
   sc.onload=()=>{try{gClient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:G_SCOPE,callback:r=>{if(r&&r.access_token){gTok=r.access_token;gTokExp=Date.now()+((r.expires_in||3600)-60)*1000;try{localStorage.setItem("qm_gwas","1");}catch(e){}gShow();toast("Signed in. Your decks now save to your Google Drive.");gSync(true);}}});}catch(e){}};
   document.head.appendChild(sc);}
@@ -1465,29 +1507,51 @@ $("gDel").onclick=()=>{try{localStorage.removeItem("qm_gkey");}catch(e){}$("gKey
    13. EXPORT: PDF (print) and PowerPoint (copies on-screen positions)
    ===================================================================== */
 let busy=false;
-const previewMsg="Downloads are blocked in this preview. Click Copy deck, then Paste deck on your website.";
+const previewMsg="Downloads are blocked in this preview. Edit › Copy deck here, then Ctrl+V on your website.";
 /* slide pictures (exact look): each slide drawn into an image at 2.5x */
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("image"));i.src=src;});
-async function slideImages(onStep){await document.fonts.ready;const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+async function slideImages(onStep,textless,collect){await document.fonts.ready;const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
   const host=document.createElement("div");host.style.cssText="position:fixed;left:-30000px;top:0";document.body.appendChild(host);const out=[];const K=2.5;
   try{for(const [si,s] of data.slides.entries()){if(onStep)onStep(si+1,data.slides.length);
     host.innerHTML=slideHTML(s,si,false);const root=host.firstElementChild;fitSlide(root);
+    const info=collect?collectText(root):null;const clone=root.cloneNode(true);
+    if(textless){const tw=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT);const ns=[];let q;while(q=tw.nextNode())if(q.nodeValue.trim())ns.push(q);
+      ns.forEach(q=>{const sp=document.createElement("span");sp.style.cssText="color:transparent!important;-webkit-text-fill-color:transparent!important";q.parentNode.insertBefore(sp,q);sp.appendChild(q);});}
     const w=document.createElement("div");w.setAttribute("xmlns","http://www.w3.org/1999/xhtml");w.style.cssText="width:720px;height:405px;overflow:hidden;background:#fff;margin:0";
-    const st=document.createElement("style");st.textContent=css;w.appendChild(st);w.appendChild(root.cloneNode(true));
+    const st=document.createElement("style");st.textContent=css;w.appendChild(st);w.appendChild(clone);
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${720*K}" height="${405*K}"><foreignObject x="0" y="0" width="720" height="405" transform="scale(${K})">${new XMLSerializer().serializeToString(w)}</foreignObject></svg>`;
     const img=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));try{await img.decode();}catch(e){}await new Promise(r=>setTimeout(r,60));
     const c=document.createElement("canvas");c.width=720*K;c.height=405*K;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0);
-    out.push(c.toDataURL("image/jpeg",0.9));}}finally{host.remove();}return out;}
+    const img2=c.toDataURL("image/jpeg",0.9);out.push(collect?{img:img2,...info}:img2);}}finally{host.remove();}return out;}
 async function exportRun(label,fn){if(inPreview){toast(previewMsg);return;}if(busy)return;busy=true;clearSel();document.activeElement?.blur();toast(label+"…");
   try{await fn();}catch(e){toast("Couldn't make the file. Please try again.");}finally{busy=false;}}
-$("pdfBtn").onclick=()=>exportRun("Making PDF",async()=>{if(!window.jspdf)throw new Error("pdf");const imgs=await slideImages();
+/* interactive PDF: picture of the slide without its text + the real text on top (fonts embedded) + clickable links */
+const PDFF=__PDFFONTS__;
+function pdfFontFor(cs){const f=cs.fontFamily,w=parseInt(cs.fontWeight)||400,it=cs.fontStyle==="italic";
+  if(/Serif Display/i.test(f))return "DMSerifDisplay-Regular";if(/Serif Text/i.test(f))return "DMSerifText-Regular";
+  if(/Inter/i.test(f))return w>=600?"Inter-Bold":it?"Inter-Italic":"Inter-Regular";
+  return w>=600?(it?"DMSans-BoldItalic":"DMSans-Bold"):(it?"DMSans-Italic":"DMSans-Regular");}
+function collectText(root){const R0=root.getBoundingClientRect();const items=[],links=[];const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=tw.nextNode()){const t=n.nodeValue;if(!t.trim())continue;const p=n.parentElement;const cs=getComputedStyle(p);
+    if(cs.visibility==="hidden"||cs.display==="none")continue;const col=cs.color;if(/rgba\([^)]*,\s*0\)/.test(col))continue;
+    const fs=parseFloat(cs.fontSize),font=pdfFontFor(cs),up=cs.textTransform==="uppercase",ls=parseFloat(cs.letterSpacing)||0;
+    const re=/\S+/g;let m;while(m=re.exec(t)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);if(!rs.length)continue;
+      if(rs.length===1){const b=rs[0];items.push({t:up?m[0].toUpperCase():m[0],x:b.left-R0.left,y:b.top-R0.top,h:b.height,fs,font,col,ls});}
+      else for(let k=0;k<m[0].length;k++){const r2=document.createRange();r2.setStart(n,m.index+k);r2.setEnd(n,m.index+k+1);const b=r2.getClientRects()[0];if(!b||!b.width)continue;items.push({t:up?m[0][k].toUpperCase():m[0][k],x:b.left-R0.left,y:b.top-R0.top,h:b.height,fs,font,col,ls});}}}
+  root.querySelectorAll("a[href]").forEach(a=>{const url=a.getAttribute("href")||"";if(!/^(https?:|mailto:|tel:)/i.test(url))return;[...a.getClientRects()].forEach(b=>{if(b.width)links.push({x:b.left-R0.left,y:b.top-R0.top,w:b.width,h:b.height,url});});});
+  return {items,links};}
+async function makePdfBlob(){if(!window.jspdf)throw new Error("pdf");const pages=await slideImages(null,true,true);
   const pdf=new jspdf.jsPDF({orientation:"landscape",unit:"pt",format:[720,405],compress:true});
-  imgs.forEach((d,i)=>{if(i)pdf.addPage([720,405],"landscape");pdf.addImage(d,"JPEG",0,0,720,405);});
-  pdf.setProperties({title:data.name||"FastAIQuotation"});download(pdf.output("blob"),fname()+".pdf");});
-function exportPptImg(){exportRun("Making PowerPoint",async()=>{await loadPpt();const imgs=await slideImages();const P=new PptxGenJS();P.layout="LAYOUT_16x9";P.title=data.name||"FastAIQuotation";
-  imgs.forEach(d=>{const sl=P.addSlide();sl.addImage({data:d,x:0,y:0,w:10,h:5.625});});download(await P.write({outputType:"blob"}),fname()+".pptx");});}
+  Object.keys(PDFF).forEach(n=>{pdf.addFileToVFS(n+".ttf",PDFF[n].b64);pdf.addFont(n+".ttf",n,"normal");});
+  pages.forEach((pg,i)=>{if(i)pdf.addPage([720,405],"landscape");pdf.addImage(pg.img,"JPEG",0,0,720,405);
+    pg.items.forEach(it=>{const M=PDFF[it.font]||PDFF["DMSans-Regular"];const c=(it.col.match(/[\d.]+/g)||[0,0,0]).map(Number);
+      pdf.setFont(it.font,"normal");pdf.setFontSize(it.fs);pdf.setTextColor(c[0],c[1],c[2]);
+      const base=it.y+(it.h-(M.asc+M.desc)*it.fs)/2+M.asc*it.fs;pdf.text(it.t+(it.t.length>1||/\w/.test(it.t)?" ":""),it.x,base,{charSpace:it.ls||0});});
+    pg.links.forEach(l=>pdf.link(l.x,l.y,l.w,l.h,{url:l.url}));});
+  pdf.setProperties({title:data.name||"FastAIQuotation"});return pdf.output("blob");}
+$("pdfBtn").onclick=()=>exportRun("Making PDF",async()=>{download(await makePdfBlob(),fname()+".pdf");});
 function setMain(){try{const has=data&&data.slides.some(x=>x.type==="content"&&(x.blocks||[]).length);$("dlTop").classList.toggle("main",!!has);$("importBtn").classList.toggle("main",!has);}catch(e){}}
-$("saveFileBtn").onclick=()=>$("jsonBtn").click();
+
 function loadPpt(){return new Promise((ok,no)=>{if(window.PptxGenJS)return ok();/* built in below; CDN only as a fallback */const s=document.createElement("script");
   s.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";s.onload=ok;s.onerror=()=>no(new Error("PPT export needs internet the first time."));document.head.appendChild(s);});}
 const IN=v=>v/72;
@@ -1559,7 +1623,7 @@ if(!start)try{const id=localStorage.getItem("qm_cur");if(id)start=JSON.parse(loc
 const S1=Object.keys(SAMPLES)[0];try{if(start&&start.slides)load(start,true);else load(SAMPLES[S1]());}catch(e){load(SAMPLES[S1]());}
 drawSenders();
 document.fonts&&document.fonts.ready.then(()=>{fit();renderThumbs();});
-setTimeout(()=>{const bk=backupNote();let shown=false;try{shown=sessionStorage.getItem("qm_bknote")==="1";sessionStorage.setItem("qm_bknote","1");}catch(e){}if(bk.due&&!shown&&!inPreview)toast(bk.t?"It's been "+bk.days+" days since your last backup. Click Save file (bottom right).":"Tip: keep a backup with Save file (bottom right).");},2500);
+setTimeout(()=>{const bk=backupNote();let shown=false;try{shown=sessionStorage.getItem("qm_bknote")==="1";sessionStorage.setItem("qm_bknote","1");}catch(e){}if(bk.due&&!shown&&!inPreview)toast(bk.t?"It's been "+bk.days+" days since your last backup: Download › Deck file.":"Tip: keep a backup with Download › Deck file (Ctrl+S).");},2500);
 }
 </script>
 <script>__PPTXLIB__</script>
